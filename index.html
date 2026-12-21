@@ -131,6 +131,33 @@ body:has(.hero-modern) > header.site-header .hero-header-actions{display:none}
  body:has(.hero-modern) > header.site-header .menu-toggle{width:40px !important;height:40px !important;border-radius:4px !important;background:transparent !important;color:#352b23 !important;border-color:#bfae96 !important}
 }
 
+
+/* Founder portrait and personal introduction. */
+.founder-profile{background:#eee6da;color:#35291f;padding:clamp(40px,6vw,92px) clamp(20px,6vw,92px);scroll-margin-top:128px}
+.founder-profile-inner{max-width:1210px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(36px,6vw,95px)}
+.founder-profile-photo{margin:0;min-width:0;position:relative;overflow:hidden;border-radius:8px;aspect-ratio:4/4.7;background:#c4af94}
+.founder-profile-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 43%}
+.founder-profile-copy{max-width:550px;min-width:0}
+.founder-profile-kicker{font:700 11px/1.5 'DM Sans',sans-serif;letter-spacing:.22em;color:#805f37;margin:0 0 20px}
+.founder-profile-copy h2{font:600 clamp(40px,5.3vw,72px)/1.05 'Playfair Display',Georgia,serif;letter-spacing:-.04em;color:#35291f;margin:0 0 13px}
+.founder-profile-copy h2 em{font-weight:500;color:#916b3e}
+.founder-profile-role{font:600 16px/1.4 'DM Sans',sans-serif;color:#5d4c3d;margin:0}
+.founder-profile-rule{width:62px;height:2px;background:#b28a55;margin:26px 0}
+.founder-profile-copy>p:not(.founder-profile-kicker):not(.founder-profile-role):not(.founder-profile-location){font:400 16px/1.75 'DM Sans',sans-serif;color:#514437;margin:0 0 16px}
+.founder-profile-location{font:600 12px/1.5 'DM Sans',sans-serif;color:#785b3a;margin:26px 0}
+.founder-profile-location span{padding:0 8px}
+.founder-profile-link{display:inline-flex;align-items:center;gap:36px;padding:16px 24px;background:#352b23;color:#fffdfa!important;font:700 11px/1.4 'DM Sans',sans-serif;letter-spacing:.08em;text-decoration:none;border-radius:3px}
+.founder-profile-link:hover{background:#785b3a}
+@media(max-width:760px){
+ .founder-profile{padding:30px 20px 46px;scroll-margin-top:95px}
+ .founder-profile-inner{grid-template-columns:1fr;gap:28px}
+ .founder-profile-photo{aspect-ratio:4/4.35;max-height:460px}
+ .founder-profile-copy h2{font-size:43px}
+ .founder-profile-kicker{margin-bottom:12px}
+ .founder-profile-rule{margin:19px 0}
+ .founder-profile-copy>p:not(.founder-profile-kicker):not(.founder-profile-role):not(.founder-profile-location){font-size:15px}
+}
+
 </style>
 </head>
 <body>
@@ -169,25 +196,23 @@ body:has(.hero-modern) > header.site-header .hero-header-actions{display:none}
 
 
  
-<section class="about-founder" id="about">
-  <div class="about-split">
-    <div class="about-right">
-      <div class="founder-card">
-        <div class="founder-card-title">MEET THE FOUNDER</div>
-        <div class="founder-badge">FA</div>
-        <h3>Gerald Andino</h3>
-        <h4>Owner &amp; Founder</h4>
-        <div class="founder-divider"></div>
-        <div class="founder-point"><span class="founder-icon">⌕</span><div><strong>Years of Experience</strong><small>Hands-on expertise</small></div></div>
-        <div class="founder-point"><span class="founder-icon">♢</span><div><strong>Reliable &amp; Honest</strong><small>Quality work you can trust</small></div></div>
-        <div class="founder-point"><span class="founder-icon">♧</span><div><strong>Family Values</strong><small>Building a better community</small></div></div>
-        <div class="founder-point"><span class="founder-icon">⌂</span><div><strong>Local &amp; Trusted</strong><small>Proudly serving Raleigh, NC<br>and surrounding areas</small></div></div>
-      </div>
+<section class="founder-profile" id="about" aria-labelledby="founder-name">
+  <div class="founder-profile-inner">
+    <figure class="founder-profile-photo">
+      <img src="assets/gerald-andino-founder.jpg" alt="Gerald Andino wearing his Familia Andino Home Solutions company shirt" loading="lazy" width="1320" height="1755">
+    </figure>
+    <div class="founder-profile-copy">
+      <p class="founder-profile-kicker">MEET THE FOUNDER</p>
+      <h2 id="founder-name">Gerald <em>Andino.</em></h2>
+      <p class="founder-profile-role">Owner &amp; Founder</p>
+      <div class="founder-profile-rule" aria-hidden="true"></div>
+      <p>Behind Familia Andino Home Solutions is Gerald Andino, a hands-on founder who believes that quality work begins with honesty, care, and attention to detail.</p>
+      <p>From the first conversation to the finishing touches, our goal is to treat every home with the same respect we give our own.</p>
+      <p class="founder-profile-location">Family-owned <span aria-hidden="true">·</span> Raleigh, North Carolina</p>
+      <a class="founder-profile-link" href="about.html">LEARN MORE ABOUT US <span aria-hidden="true">↗</span></a>
     </div>
   </div>
- 
-
-
+</section>
 
 <section class="customer-reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="container">
