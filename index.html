@@ -11,72 +11,80 @@
   <link rel="stylesheet" href="style.css?v=founder-card-20261022">
 
 <style>
-/* Full-bleed homepage hero. Scoped to this page. */
-body:has(.hero-immersive) > header.site-header.site-header {
- display:flex !important; align-items:center !important;justify-content:space-between !important;
- height:106px !important;min-height:106px !important;padding:0 clamp(20px,5vw,76px) !important;
- background:#f5efe5 !important;border-bottom:0 !important;box-shadow:none !important;
+/* Modern homepage portfolio-led hero. Existing site sections are unchanged. */
+body:has(.hero-modern) > header.site-header.site-header {
+ display:flex !important;align-items:center !important;justify-content:space-between !important;
+ height:86px !important;min-height:86px !important;padding:0 clamp(18px,5vw,80px) !important;
+ background:#f8f5ef !important;border-bottom:1px solid #e7dfd3 !important;box-shadow:none !important
 }
-.hero-header-name {display:flex;align-items:center;justify-content:flex-start;height:100%;width:180px; flex:none;text-decoration:none}
-.hero-header-name img {display:block;width:180px;height:106px;object-fit:contain}
-.hero-header-actions {display:flex;align-items:center;gap:28px}
-.hero-header-phone {font:600 12px 'DM Sans',sans-serif;color:#634527;text-decoration:none;letter-spacing:.4px}
-body:has(.hero-immersive) > header.site-header .menu-toggle {width:48px !important;height:48px !important;font-size:23px !important;margin:0 !important}
-.hero-premium.hero-editorial.hero-centered-cream.hero-immersive {
- position:relative !important;isolation:isolate;display:flex !important;flex-direction:row !important;
- align-items:center !important;width:100% !important;height:auto !important;min-height:clamp(590px,76vh,830px) !important;
- max-height:none !important;overflow:hidden !important;background:#281b13 !important;color:#fff !important;
+.hero-header-name {display:flex;align-items:center;gap:12px;height:100%;color:#332a23;text-decoration:none}
+.hero-header-name img {display:block;width:105px;height:82px;object-fit:contain;transform:scale(1.22)}
+.hero-wordmark {display:flex;flex-direction:column;gap:4px}
+.hero-wordmark strong {font:700 16px/1 'DM Sans',sans-serif;letter-spacing:.6px}
+.hero-wordmark small {font:600 9px/1.2 'DM Sans',sans-serif;letter-spacing:1.8px}
+.hero-header-actions {display:flex;align-items:center;gap:20px}
+.hero-header-phone {font:600 13px 'DM Sans',sans-serif;color:#4a3b2e;text-decoration:none}
+body:has(.hero-modern) > header.site-header .menu-toggle {width:44px !important;height:44px !important;font-size:22px !important;margin:0 !important;border-radius:50% !important;border:1px solid #c7b9a7 !important}
+.hero-premium.hero-editorial.hero-centered-cream.hero-modern {
+ display:block !important;position:relative !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;
+ background:#f8f5ef !important;color:#29241f !important;padding:clamp(32px,4vw,64px) clamp(18px,5vw,80px) clamp(22px,3vw,48px) !important;overflow:hidden !important
 }
-.hero-immersive.hero-centered-cream .hero-image {
- position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;min-height:0 !important;
- z-index:0 !important;background-size:cover !important;background-position:54% 55% !important;
- background-image:linear-gradient(90deg,rgba(24,17,13,.91) 0%,rgba(28,18,13,.77) 28%,rgba(26,17,12,.39) 57%,rgba(20,13,9,.06) 100%),url('assets/Golden%20Hour%20Mountain%20Modern%20Retreat.png') !important;
+.hero-modern.hero-centered-cream .hero-editorial-content {
+ display:grid !important;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr) !important;align-items:end !important;gap:clamp(24px,5vw,80px) !important;
+ position:relative !important;width:100% !important;max-width:1550px !important;height:auto !important;margin:0 auto 35px !important;
+ padding:0 !important;background:transparent !important;text-align:left !important
 }
-.hero-immersive.hero-centered-cream .hero-editorial-content {
- position:relative !important;z-index:1 !important;display:flex !important;flex-direction:column !important;
- align-items:flex-start !important;justify-content:center !important;width:min(760px,90%) !important;max-width:760px !important;
- margin:0 !important;padding:80px 0 86px clamp(26px,7vw,112px) !important;background:transparent !important;text-align:left !important;
+.hero-modern .hero-heading-block,.hero-modern .hero-intro-block {min-width:0}
+.hero-modern.hero-centered-cream .hero-editorial-eyebrow {
+ text-align:left !important;color:#765633 !important;font:600 11px/1.5 'DM Sans',sans-serif !important;
+ letter-spacing:1.8px !important;margin:0 0 15px !important
 }
-.hero-immersive.hero-centered-cream .hero-editorial-eyebrow {
- text-align:left !important;color:#f0d3a7 !important;letter-spacing:2px !important;font-size:11px !important;line-height:1.65 !important;
- margin:0 0 24px !important;
+.hero-premium.hero-modern.hero-centered-cream h1 {
+ color:#2c2823 !important;font-family:'DM Sans',Arial,sans-serif !important;font-size:clamp(49px,5.8vw,90px) !important;
+ font-weight:600 !important;letter-spacing:-.065em !important;line-height:.99 !important;text-align:left !important;
+ margin:0 !important;max-width:none !important
 }
-.hero-premium.hero-immersive.hero-centered-cream h1 {
- text-align:left !important;color:#fff9ef !important;font-family:Georgia,'Times New Roman',serif !important;
- font-size:clamp(52px,6vw,97px) !important;line-height:1.04 !important;letter-spacing:-2px !important;margin:0 0 27px !important;
+.hero-modern.hero-centered-cream h1 em {font-style:normal !important;font-weight:600 !important;color:#9b7446 !important}
+.hero-modern.hero-centered-cream .hero-editorial-description {
+ text-align:left !important;font:400 clamp(14px,1.2vw,17px)/1.65 'DM Sans',sans-serif !important;
+ color:#60564c !important;max-width:460px !important;margin:0 0 22px !important
 }
-.hero-immersive.hero-centered-cream h1 em {color:#e9c18b !important;font-weight:400 !important}
-.hero-immersive.hero-centered-cream .hero-editorial-description {
- color:#fff8ee !important;text-align:left !important;font-size:17px !important;line-height:1.7 !important;
- max-width:485px !important;margin:0 0 32px !important;
+.hero-refresh-actions {display:flex;flex-wrap:wrap;align-items:center;gap:13px;width:100%}
+.hero-modern.hero-centered-cream .hero-editorial-cta {
+ width:auto !important;min-width:0 !important;max-width:100% !important;margin:0 !important;gap:18px;
+ padding:16px 22px !important;border-radius:6px !important;background:#322b25 !important;color:#fff !important;font-size:11px !important;
 }
-.hero-refresh-actions {display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%}
-.hero-immersive.hero-centered-cream .hero-editorial-cta {
- width:auto !important;min-width:230px;max-width:100% !important;margin:0 !important;gap:25px;
- padding:18px 24px !important;background:#e2b67a !important;color:#312015 !important;font-weight:700 !important;
-}
-.hero-refresh-secondary {display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 21px;
- border:1px solid #e6c18d;color:#fff8ee;text-decoration:none;font:600 11px 'DM Sans',sans-serif;letter-spacing:1.1px;text-transform:uppercase}
-.hero-immersive a:hover {filter:brightness(1.1)}
-.hero-immersive a:focus-visible,.hero-header-name:focus-visible,.hero-header-phone:focus-visible {outline:2px solid #e8bb81;outline-offset:5px}
+.hero-refresh-secondary {display:inline-flex;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid #ad8b62;
+ color:#514132;text-decoration:none;font:600 11px 'DM Sans',sans-serif;letter-spacing:.7px;text-transform:uppercase}
+.hero-gallery-preview {display:grid;grid-template-columns:1.52fr 1fr 1fr;gap:12px;width:100%;max-width:1550px;margin:0 auto}
+.hero-gallery-preview figure {margin:0;position:relative;overflow:hidden;border-radius:9px;min-width:0;height:clamp(260px,30vw,460px);background:#d4c6b3}
+.hero-gallery-preview img {display:block;width:100%;height:100%;object-fit:cover}
+.hero-gallery-preview figure:nth-child(1) img {object-position:center}
+.hero-gallery-preview figure:nth-child(2) img {object-position:center}
+.hero-gallery-preview figure:nth-child(3) img {object-position:center}
+.hero-gallery-preview figcaption {position:absolute;left:0;right:0;bottom:0;color:white;background:linear-gradient(transparent,rgba(24,17,12,.78));
+ padding:32px 18px 16px;font:600 13px/1.3 'DM Sans',sans-serif;letter-spacing:.2px}
+.hero-modern a:focus-visible,.hero-header-name:focus-visible,.hero-header-phone:focus-visible {outline:2px solid #936a38;outline-offset:4px}
 @media(max-width:950px){
- body:has(.hero-immersive) > header.site-header.site-header {height:91px !important;min-height:91px !important;padding:0 18px !important}
- .hero-header-name,.hero-header-name img {width:148px;height:91px}
- .hero-header-phone {font-size:11px}.hero-header-actions {gap:15px}
- .hero-premium.hero-editorial.hero-centered-cream.hero-immersive {display:flex !important;flex-direction:column !important;
- align-items:stretch !important;justify-content:flex-end !important;min-height:clamp(600px,78vh,780px) !important}
- .hero-immersive.hero-centered-cream .hero-image {position:absolute !important;inset:0 !important;height:100% !important;
- background-position:62% center !important;background-image:linear-gradient(180deg,rgba(20,13,9,.05) 0%,rgba(20,13,9,.14) 20%,rgba(20,13,9,.68) 48%,rgba(20,13,9,.92) 100%),url('assets/Golden%20Hour%20Mountain%20Modern%20Retreat.png') !important}
- .hero-immersive.hero-centered-cream .hero-editorial-content {width:100% !important;max-width:100% !important;padding:160px 24px 40px !important;
- background:none !important;align-items:flex-start !important}
- .hero-immersive.hero-centered-cream .hero-editorial-eyebrow {font-size:9px !important;letter-spacing:1.6px !important;margin:0 0 16px !important}
- .hero-premium.hero-immersive.hero-centered-cream h1 {font-size:clamp(43px,9vw,70px) !important;line-height:1.07 !important;letter-spacing:-1.2px !important;margin:0 0 17px !important}
- .hero-immersive.hero-centered-cream .hero-editorial-description {font-size:14px !important;line-height:1.6 !important;margin:0 0 24px !important}
- .hero-immersive.hero-centered-cream .hero-editorial-cta {min-width:0;width:auto !important;gap:12px;padding:15px 16px !important;font-size:10px !important}
- .hero-refresh-secondary {font-size:10px;padding:14px 15px}
+ body:has(.hero-modern) > header.site-header.site-header {height:74px !important;min-height:74px !important;padding:0 18px !important}
+ .hero-header-name {gap:7px}.hero-header-name img{width:75px;height:70px;transform:scale(1.15)}
+ .hero-wordmark strong{font-size:13px}.hero-wordmark small{font-size:8px;letter-spacing:1px}
+ .hero-header-phone{display:none}.hero-header-actions{gap:0}
+ .hero-premium.hero-editorial.hero-centered-cream.hero-modern{padding:30px 18px 22px !important}
+ .hero-modern.hero-centered-cream .hero-editorial-content {
+ display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:17px !important;
+ margin:0 auto 25px !important;padding:0 !important
+ }
+ .hero-modern.hero-centered-cream .hero-editorial-eyebrow {font-size:9px !important;letter-spacing:1.2px !important;margin:0 0 13px !important}
+ .hero-premium.hero-modern.hero-centered-cream h1 {font-size:clamp(44px,10.4vw,72px) !important;letter-spacing:-.055em !important;line-height:1.02 !important}
+ .hero-modern.hero-centered-cream .hero-editorial-description{font-size:14px !important;margin:0 0 15px !important}
+ .hero-modern.hero-centered-cream .hero-editorial-cta{padding:14px 16px !important;font-size:10px !important}
+ .hero-refresh-secondary{font-size:10px}
+ .hero-gallery-preview{grid-template-columns:1fr 1fr;gap:9px}
+ .hero-gallery-preview figure{height:clamp(145px,38vw,250px);border-radius:7px}
+ .hero-gallery-preview figure:first-child{grid-column:1/-1;height:clamp(215px,55vw,390px)}
+ .hero-gallery-preview figcaption{font-size:11px;padding:25px 12px 12px}
 }
-@media(max-width:390px){.hero-header-phone{display:none}.hero-immersive.hero-centered-cream .hero-editorial-content{padding-left:19px !important;padding-right:19px !important}.hero-refresh-actions{gap:9px}}
-@media(prefers-reduced-motion:reduce){.hero-immersive *{transition:none !important}}
 </style>
 </head>
 <body>
@@ -86,20 +94,28 @@ body:has(.hero-immersive) > header.site-header .menu-toggle {width:48px !importa
 
   
 
-  <a class="hero-header-name" href="#top" aria-label="Familia Andino Home Solutions home"><img src="assets/Familia%20Andino%20Mountain%20Home%20Emblem.png" alt="Familia Andino Home Solutions LLC"></a>
+  <a class="hero-header-name" href="#top" aria-label="Familia Andino Home Solutions home"><img src="assets/Familia%20Andino%20Mountain%20Home%20Emblem.png" alt=""><span class="hero-wordmark"><strong>FAMILIA ANDINO</strong><small>HOME SOLUTIONS LLC</small></span></a>
   <div class="hero-header-actions"><a class="hero-header-phone" href="tel:+19198575032">(919) 857-5032</a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation-drawer">☰</button></div>
 </header>
   
 
 <main>
-<section class="hero hero-premium hero-editorial hero-centered-cream hero-immersive">
+<section class="hero hero-premium hero-editorial hero-centered-cream hero-modern">
   <div class="hero-editorial-content">
-    <p class="hero-editorial-eyebrow">RESIDENTIAL REMODELING &amp; HOME IMPROVEMENTS</p>
-    <h1>Built for a<br><em>Better Tomorrow</em></h1>
-    <p class="hero-editorial-description">Quality craftsmanship, reliable service, and beautiful results for every project. From small upgrades to full renovations, we bring your vision to life.</p>
-    <div class="hero-refresh-actions"><a class="hero-editorial-cta" href="#contact">GET A FREE ESTIMATE <span aria-hidden="true">→</span></a><a class="hero-refresh-secondary" href="gallery.html">Explore our work <span aria-hidden="true">↗</span></a></div>
+    <div class="hero-heading-block">
+      <p class="hero-editorial-eyebrow">REMODELING &amp; HOME IMPROVEMENTS · RALEIGH, NC</p>
+      <h1>Built for a<br><em>better tomorrow.</em></h1>
+    </div>
+    <div class="hero-intro-block">
+      <p class="hero-editorial-description">From small upgrades to complete renovations, we bring your vision to life with quality craftsmanship and a personal touch.</p>
+      <div class="hero-refresh-actions"><a class="hero-editorial-cta" href="#contact">GET A FREE ESTIMATE <span aria-hidden="true">↗</span></a><a class="hero-refresh-secondary" href="gallery.html">Explore our work <span aria-hidden="true">→</span></a></div>
+    </div>
   </div>
-  <div class="hero-image" role="img" aria-label="Elegant modern home at golden hour"></div>
+  <div class="hero-gallery-preview" aria-label="Home improvement projects">
+    <figure><img src="assets/work-kitchen-remodel.jpg" alt="Remodeled kitchen" fetchpriority="high"><figcaption>Kitchen remodeling</figcaption></figure>
+    <figure><img src="assets/work-built-in-cabinet.png" alt="Custom built-in cabinetry"><figcaption>Custom carpentry</figcaption></figure>
+    <figure><img src="assets/work-deck-finished.jpg" alt="Finished outdoor deck"><figcaption>Outdoor living</figcaption></figure>
+  </div>
 </section>
 
 <section class="services" id="services">
