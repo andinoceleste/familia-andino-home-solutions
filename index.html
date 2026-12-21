@@ -9,6 +9,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=founder-card-20261022">
+
+<style>
+/* Homepage hero refresh, scoped to the homepage only. */
+body:has(.hero-refresh) > header.site-header.site-header {
+  display:flex !important; justify-content:space-between !important; align-items:center !important;
+  min-height:72px !important; height:72px !important; padding:10px clamp(20px,5vw,78px) !important;
+  background:#f5efe5 !important; border-bottom:1px solid #dacdbb !important;
+}
+.hero-header-name {display:flex;flex-direction:column;gap:3px;color:#432b1d;text-decoration:none;line-height:1.1}
+.hero-header-name strong {font:500 17px Georgia,serif;letter-spacing:1.4px}
+.hero-header-name span {font:600 9px 'DM Sans',sans-serif;letter-spacing:2px}
+body:has(.hero-refresh) > header.site-header .menu-toggle {width:46px !important;height:46px !important;font-size:23px !important;margin:0 !important}
+.hero-premium.hero-editorial.hero-centered-cream.hero-refresh {
+ display:grid !important; grid-template-columns:minmax(0,46fr) minmax(0,54fr) !important;
+ min-height:clamp(580px,49vw,770px) !important; max-height:none !important; align-items:stretch !important;
+ background:#f5efe5 !important;
+}
+.hero-refresh.hero-centered-cream .hero-editorial-content {
+ display:flex !important; flex-direction:column !important; align-items:flex-start !important;justify-content:center !important;
+ width:100% !important;max-width:none !important;margin:0 !important;
+ padding:clamp(32px,4.3vw,80px) clamp(26px,5vw,84px) !important;text-align:left !important;
+ gap:0 !important;
+}
+.hero-refresh.hero-centered-cream .hero-featured-logo {
+ width:clamp(185px,23vw,330px) !important;max-width:100% !important;height:auto !important;
+ margin:-1.5rem 0 -1rem !important;align-self:flex-start !important;object-fit:contain !important;
+}
+.hero-refresh.hero-centered-cream .hero-editorial-eyebrow {
+ text-align:left !important;font-size:10px !important;letter-spacing:1.6px !important;color:#805b36 !important;margin:0 0 16px !important;
+}
+.hero-premium.hero-refresh.hero-centered-cream h1 {
+ text-align:left !important;font-size:clamp(42px,4.55vw,76px) !important;line-height:1.08 !important;
+ letter-spacing:-1.6px !important;margin:0 0 20px !important;color:#432b1d !important;
+}
+.hero-refresh h1 em {color:#a4773f !important}
+.hero-refresh.hero-centered-cream .hero-editorial-description {
+ font-size:clamp(14px,1.24vw,17px) !important;text-align:left !important;line-height:1.7 !important;
+ margin:0 0 25px !important;max-width:490px !important;
+}
+.hero-refresh-actions {display:flex;flex-wrap:wrap;align-items:center;gap:13px 22px;width:100%}
+.hero-refresh.hero-centered-cream .hero-editorial-cta {
+ width:auto !important;min-width:228px;max-width:100% !important;margin:0 !important;gap:20px;
+ padding:17px 20px !important;background:#936a38 !important;color:#fff !important;
+}
+.hero-refresh-secondary {display:inline-flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #a4773f;
+ color:#634527;text-decoration:none;font:600 11px 'DM Sans',sans-serif;letter-spacing:1.1px;text-transform:uppercase}
+.hero-refresh a:focus-visible,.hero-header-name:focus-visible {outline:2px solid #5f3e1f;outline-offset:4px}
+.hero-refresh.hero-centered-cream .hero-image {
+ width:100% !important;height:100% !important;min-height:0 !important;position:relative !important;
+ background-position:63% center !important;
+ background-image:linear-gradient(0deg,rgba(24,15,9,.06),rgba(24,15,9,.06)),url('assets/Golden%20Hour%20Mountain%20Modern%20Retreat.png') !important;
+}
+@media(max-width:950px){
+ body:has(.hero-refresh) > header.site-header.site-header {height:66px !important;min-height:66px !important;padding:8px 20px !important}
+ .hero-premium.hero-editorial.hero-centered-cream.hero-refresh{display:flex !important;flex-direction:column !important;min-height:0 !important}
+ .hero-refresh.hero-centered-cream .hero-editorial-content{padding:18px 25px 28px !important;align-items:center !important;text-align:center !important}
+ .hero-refresh.hero-centered-cream .hero-featured-logo{width:min(255px,68vw) !important;margin:-22px auto -20px !important;align-self:center !important}
+ .hero-refresh.hero-centered-cream .hero-editorial-eyebrow{text-align:center !important;font-size:9px !important;margin:0 0 12px !important}
+ .hero-premium.hero-refresh.hero-centered-cream h1{text-align:center !important;font-size:clamp(36px,7.8vw,59px) !important;letter-spacing:-1px !important;margin:0 0 14px !important}
+ .hero-refresh.hero-centered-cream .hero-editorial-description{text-align:center !important;margin:0 auto 18px !important;max-width:480px !important;font-size:14px !important}
+ .hero-refresh-actions {justify-content:center;gap:7px 18px}
+ .hero-refresh.hero-centered-cream .hero-editorial-cta {min-width:0;width:auto !important;padding:14px 17px !important;font-size:10px !important}
+ .hero-refresh-secondary{font-size:10px;padding:10px 0}
+ .hero-refresh.hero-centered-cream .hero-image{height:clamp(235px,56vw,440px) !important;min-height:235px !important;background-position:60% 52% !important}
+}
+@media(max-width:370px){.hero-header-name strong{font-size:14px}.hero-header-name span{font-size:8px}.hero-refresh-actions{flex-direction:column}}
+</style>
 </head>
 <body>
 <header class="site-header" id="top">
@@ -17,18 +84,19 @@
 
   
 
+  <a class="hero-header-name" href="#top" aria-label="Familia Andino Home Solutions home"><strong>FAMILIA ANDINO</strong><span>HOME SOLUTIONS LLC</span></a>
   <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation-drawer">☰</button>
 </header>
   
 
 <main>
-<section class="hero hero-premium hero-editorial hero-centered-cream">
+<section class="hero hero-premium hero-editorial hero-centered-cream hero-refresh">
   <div class="hero-editorial-content">
     <img class="hero-featured-logo" src="assets/Familia%20Andino%20Mountain%20Home%20Emblem.png" alt="Familia Andino Home Solutions LLC — Build, Remodel, Improve">
     <p class="hero-editorial-eyebrow">RESIDENTIAL REMODELING &amp; HOME IMPROVEMENTS</p>
     <h1>Built for a<br><em>Better Tomorrow</em></h1>
     <p class="hero-editorial-description">Quality craftsmanship, reliable service, and beautiful results for every project. From small upgrades to full renovations, we bring your vision to life.</p>
-    <a class="hero-editorial-cta" href="#contact">GET A FREE ESTIMATE <span aria-hidden="true">→</span></a>
+    <div class="hero-refresh-actions"><a class="hero-editorial-cta" href="#contact">GET A FREE ESTIMATE <span aria-hidden="true">→</span></a><a class="hero-refresh-secondary" href="gallery.html">Explore our work <span aria-hidden="true">↗</span></a></div>
   </div>
   <div class="hero-image" role="img" aria-label="Elegant modern home at golden hour"></div>
 </section>
