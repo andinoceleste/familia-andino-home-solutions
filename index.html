@@ -85,6 +85,31 @@ body:has(.hero-modern) > header.site-header .menu-toggle {width:44px !important;
  .hero-gallery-preview figure:first-child{grid-column:1/-1;height:clamp(215px,55vw,390px)}
  .hero-gallery-preview figcaption{font-size:11px;padding:25px 12px 12px}
 }
+
+/* Keep the contemporary hero; center the original emblem in the header. */
+body:has(.hero-modern) > header.site-header.site-header {
+ display:grid !important;grid-template-columns:1fr auto 1fr !important;align-items:center !important;
+ height:122px !important;min-height:122px !important;padding:0 clamp(18px,5vw,80px) !important
+}
+body:has(.hero-modern) > header.site-header .hero-header-name{
+ grid-column:2;grid-row:1;width:220px;height:122px;justify-content:center;gap:0
+}
+body:has(.hero-modern) > header.site-header .hero-header-name img{
+ width:220px;height:142px;object-fit:contain;transform:scale(1.1)
+}
+body:has(.hero-modern) > header.site-header .hero-header-phone{
+ display:block;grid-column:1;grid-row:1;justify-self:start
+}
+body:has(.hero-modern) > header.site-header .hero-header-actions{
+ grid-column:3;grid-row:1;justify-self:end
+}
+@media(max-width:950px){
+ body:has(.hero-modern) > header.site-header.site-header{height:104px !important;min-height:104px !important;padding:0 16px !important}
+ body:has(.hero-modern) > header.site-header .hero-header-name{width:180px;height:104px}
+ body:has(.hero-modern) > header.site-header .hero-header-name img{width:180px;height:120px;transform:scale(1.08)}
+ body:has(.hero-modern) > header.site-header .hero-header-phone{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -94,8 +119,9 @@ body:has(.hero-modern) > header.site-header .menu-toggle {width:44px !important;
 
   
 
-  <a class="hero-header-name" href="#top" aria-label="Familia Andino Home Solutions home"><img src="assets/Familia%20Andino%20Mountain%20Home%20Emblem.png" alt=""><span class="hero-wordmark"><strong>FAMILIA ANDINO</strong><small>HOME SOLUTIONS LLC</small></span></a>
-  <div class="hero-header-actions"><a class="hero-header-phone" href="tel:+19198575032">(919) 857-5032</a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation-drawer">☰</button></div>
+  <a class="hero-header-name" href="#top" aria-label="Familia Andino Home Solutions home"><img src="assets/Familia%20Andino%20Mountain%20Home%20Emblem.png" alt="Familia Andino Home Solutions LLC"></a>
+  <a class="hero-header-phone" href="tel:+19198575032">(919) 857-5032</a>
+  <div class="hero-header-actions"><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation-drawer">☰</button></div>
 </header>
   
 
