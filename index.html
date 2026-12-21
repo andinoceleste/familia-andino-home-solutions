@@ -86,37 +86,49 @@ body:has(.hero-modern) > header.site-header .menu-toggle {width:44px !important;
  .hero-gallery-preview figcaption{font-size:11px;padding:25px 12px 12px}
 }
 
-/* Minimal editorial navigation, separate from the unchanged hero. */
+/* Horizontal brand lockup, using the original mountain artwork. */
 body:has(.hero-modern) > header.site-header.site-header {
  display:flex !important;align-items:center !important;justify-content:space-between !important;
- gap:24px;height:96px !important;min-height:96px !important;
- padding:0 clamp(18px,5vw,80px) !important;background:#fffdfa !important;
- border-bottom:1px solid #e5ded3 !important;box-shadow:none !important
+ gap:clamp(20px,3vw,48px);height:112px !important;min-height:112px !important;
+ padding:0 clamp(18px,4vw,70px) !important;background:#f8f5ef !important;
+ border-bottom:1px solid #d8ccbb !important;box-shadow:none !important
 }
 body:has(.hero-modern) > header.site-header .hero-header-name{
- flex:0 0 180px;width:180px;height:96px;justify-content:flex-start;gap:0
+ display:flex;flex:0 0 auto;width:auto;height:auto;justify-content:flex-start;align-items:center;gap:clamp(10px,1.1vw,18px);
+ color:#342317;text-decoration:none;min-width:0
 }
-body:has(.hero-modern) > header.site-header .hero-header-name img{
- width:172px;height:94px;object-fit:contain;transform:scale(1.12);transform-origin:left center
+.hero-header-emblem{display:block;position:relative;overflow:hidden;flex:none;width:clamp(124px,13vw,190px);aspect-ratio:1162/480}
+body:has(.hero-modern) > header.site-header .hero-header-emblem img{
+ position:absolute;width:100% !important;max-width:none !important;height:auto !important;top:-57% !important;left:0;
+ object-fit:unset;transform:none !important;display:block
 }
-.hero-header-nav{display:flex;align-items:center;justify-content:center;gap:clamp(17px,2.3vw,36px)}
-.hero-header-nav a{font:600 13px/1.3 'DM Sans',sans-serif;text-decoration:none;color:#332a23;white-space:nowrap;padding:8px 0;border-bottom:1px solid transparent}
+body:has(.hero-modern) > header.site-header .hero-wordmark{
+ display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;
+ border-left:1px solid #b18a52;padding-left:clamp(10px,1.2vw,18px)
+}
+body:has(.hero-modern) > header.site-header .hero-wordmark strong{
+ font:700 clamp(24px,2.7vw,40px)/1 'Playfair Display',Georgia,serif;letter-spacing:-0.035em;color:#342317
+}
+body:has(.hero-modern) > header.site-header .hero-wordmark small{
+ display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+ font:600 clamp(8px,1vw,13px)/1.2 'DM Sans',sans-serif;letter-spacing:.15em;color:#342317
+}
+.hero-wordmark small::before,.hero-wordmark small::after{content:"";height:1px;background:#b18a52;flex:1;min-width:8px}
+.hero-header-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,2vw,32px)}
+.hero-header-nav a{font:600 14px/1.3 'DM Sans',sans-serif;text-decoration:none;color:#332a23;white-space:nowrap;padding:8px 0;border-bottom:1px solid transparent}
 .hero-header-nav a:hover,.hero-header-nav a:focus-visible{color:#936a38;border-color:#936a38}
-body:has(.hero-modern) > header.site-header .hero-header-phone{
- display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
- font:600 13px/1 'DM Sans',sans-serif;color:#fffdfa;background:#352b23;
- padding:15px 20px;border:1px solid #352b23;border-radius:4px
-}
-body:has(.hero-modern) > header.site-header .hero-header-phone:hover{background:#75583b;border-color:#75583b}
+body:has(.hero-modern) > header.site-header .hero-header-phone{display:none}
 body:has(.hero-modern) > header.site-header .hero-header-actions{display:none}
-@media(max-width:950px){
- body:has(.hero-modern) > header.site-header.site-header{height:84px !important;min-height:84px !important;padding:0 18px !important;gap:12px}
- body:has(.hero-modern) > header.site-header .hero-header-name{flex:0 0 156px;width:156px;height:84px}
- body:has(.hero-modern) > header.site-header .hero-header-name img{width:145px;height:82px;transform:scale(1.1)}
+@media(max-width:1050px){
+ body:has(.hero-modern) > header.site-header.site-header{height:92px !important;min-height:92px !important;padding:0 clamp(12px,3vw,24px) !important;gap:12px}
+ body:has(.hero-modern) > header.site-header .hero-header-name{gap:9px}
+ .hero-header-emblem{width:clamp(76px,24vw,144px)}
+ body:has(.hero-modern) > header.site-header .hero-wordmark{gap:5px;padding-left:9px}
+ body:has(.hero-modern) > header.site-header .hero-wordmark strong{font-size:clamp(15px,4.05vw,30px)}
+ body:has(.hero-modern) > header.site-header .hero-wordmark small{font-size:clamp(6px,1.65vw,10px);gap:4px;letter-spacing:.1em}
  .hero-header-nav{display:none}
- body:has(.hero-modern) > header.site-header .hero-header-phone{display:none}
- body:has(.hero-modern) > header.site-header .hero-header-actions{display:flex}
- body:has(.hero-modern) > header.site-header .menu-toggle{border-radius:4px !important;background:#352b23 !important;color:#fffdfa !important;border-color:#352b23 !important}
+ body:has(.hero-modern) > header.site-header .hero-header-actions{display:flex;flex:none}
+ body:has(.hero-modern) > header.site-header .menu-toggle{width:40px !important;height:40px !important;border-radius:4px !important;background:transparent !important;color:#352b23 !important;border-color:#bfae96 !important}
 }
 
 </style>
@@ -128,7 +140,7 @@ body:has(.hero-modern) > header.site-header .hero-header-actions{display:none}
 
   
 
-  <a class="hero-header-name" href="#top" aria-label="Familia Andino Home Solutions home"><img src="assets/Familia%20Andino%20Mountain%20Home%20Emblem.png" alt="Familia Andino Home Solutions LLC"></a>
+  <a class="hero-header-name" href="#top" aria-label="Familia Andino Home Solutions home"><span class="hero-header-emblem" aria-hidden="true"><img src="assets/Familia%20Andino%20Mountain%20Home%20Emblem.png" alt=""></span><span class="hero-wordmark"><strong>FAMILIA ANDINO</strong><small>HOME SOLUTIONS LLC</small></span></a>
   <nav class="hero-header-nav" aria-label="Main navigation"><a href="#services">Services</a><a href="gallery.html">Our Work</a><a href="about.html">About Us</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
   <a class="hero-header-phone" href="tel:+19198575032">(919) 857-5032</a>
   <div class="hero-header-actions"><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation-drawer">☰</button></div>
