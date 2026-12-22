@@ -159,6 +159,33 @@ body:has(.hero-modern) > header.site-header .hero-header-actions{display:none}
 }
 
 </style>
+<style>
+/* Compact modern footer */
+.andino-end{background:#302820;color:#f8f3eb;padding:0!important;margin:0!important;overflow:hidden}
+.andino-end-wrap{width:min(100% - 2 * clamp(20px,5vw,80px),1550px);margin:auto}
+.andino-end-cta{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:clamp(24px,5vw,78px);padding:clamp(38px,5vw,72px) 0;border-bottom:1px solid #ffffff26}
+.andino-end-cta h2{margin:0!important;color:#f8f3eb!important;font:700 clamp(40px,5.8vw,78px)/1.02 'DM Sans',sans-serif!important;letter-spacing:-.055em!important;max-width:800px}
+.andino-end-cta h2 em{font-style:normal;color:#d6b17e}
+.andino-end-cta-copy p{margin:0 0 20px;font:400 15px/1.65 'DM Sans',sans-serif;color:#e2d7c7;max-width:380px}
+.andino-end-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:40px;background:#d6b17e;color:#302820!important;text-decoration:none;border-radius:4px;padding:16px 22px;font:700 12px/1.4 'DM Sans',sans-serif;letter-spacing:.04em;transition:background .2s}
+.andino-end-btn:hover{background:#f3d7ae}
+.andino-end-btn span{font-size:16px}
+.andino-end-info{display:grid;grid-template-columns:1.05fr .8fr 1fr;gap:clamp(28px,5vw,85px);padding:36px 0 33px;align-items:start}
+.andino-end-brand{display:flex;flex-direction:column;gap:5px;text-decoration:none;align-items:flex-start;color:#f8f3eb!important}
+.andino-end-brand strong{font:600 clamp(21px,2.2vw,32px)/1.2 'Playfair Display',Georgia,serif;letter-spacing:-.02em}
+.andino-end-brand small{font:600 10px/1.5 'DM Sans',sans-serif;letter-spacing:.16em;color:#d6b17e}
+.andino-end-info h3{font:700 11px/1.4 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#d6b17e;margin:0 0 13px}
+.andino-end-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 20px}
+.andino-end-nav a,.andino-end-contact a,.andino-end-contact span{color:#f5ebe0!important;font:400 13px/1.5 'DM Sans',sans-serif;text-decoration:none;overflow-wrap:anywhere}
+.andino-end-nav a:hover,.andino-end-contact a:hover{color:#d6b17e!important;text-decoration:underline}
+.andino-end-contact{display:flex;flex-direction:column;gap:9px}
+.andino-end-contact h3{margin:0 0 4px}
+.andino-end-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid #ffffff26;padding:18px 0;color:#c4b7a6;font:400 11px/1.5 'DM Sans',sans-serif}
+.andino-end-back{color:#f5ebe0!important;text-decoration:none;white-space:nowrap}
+.andino-end a:focus-visible{outline:2px solid #d6b17e;outline-offset:4px}
+@media(max-width:850px){.andino-end-cta{grid-template-columns:1fr;gap:18px}.andino-end-info{grid-template-columns:1fr 1fr;gap:25px}.andino-end-identity{grid-column:1/-1}.andino-end-nav{grid-template-columns:1fr 1fr}.andino-end-cta-copy p{max-width:540px}}
+@media(max-width:520px){.andino-end-wrap{width:calc(100% - 40px)}.andino-end-cta{padding:38px 0 30px}.andino-end-cta h2{font-size:42px!important}.andino-end-cta-copy p{font-size:14px;margin-bottom:15px}.andino-end-info{grid-template-columns:1fr;padding:28px 0;gap:24px}.andino-end-identity{grid-column:auto}.andino-end-nav{max-width:280px}.andino-end-bottom{align-items:flex-start;font-size:10px}.andino-end-brand strong{font-size:25px}}
+</style>
 </head>
 <body>
 <header class="site-header" id="top">
@@ -252,22 +279,19 @@ body:has(.hero-modern) > header.site-header .hero-header-actions{display:none}
   <form action="mailto:gerald.andinohomesolutions@gmail.com" method="post" enctype="text/plain"><label>NAME<input name="name" required placeholder="Your name"></label><label>EMAIL<input type="email" name="email" required placeholder="you@gmail.com"></label><label>PHONE<input name="phone" placeholder="(919) 000-0000"></label><label>WHAT CAN WE HELP WITH?<select name="service"><option>Remodeling</option><option>Carpentry</option><option>General Repairs</option><option>Trim Design</option></select></label><label>TELL US ABOUT YOUR PROJECT<textarea name="message" rows="4" placeholder="A few details about your project..."></textarea></label><button class="gold-btn submit">REQUEST A FREE ESTIMATE <span>→</span></button></form>
 </div></section>
 </main>
-<footer class="footer footer-refined">
-  <div class="footer-refined-main">
-    
-    <h2>Excellence in <em>Every Detail.</em></h2>
-    <div class="footer-refined-rule" aria-hidden="true"></div>
-    <p class="footer-refined-intro">Thoughtfully crafted spaces. Timeless quality. A home you'll love for years to come.</p>
-    <a class="footer-refined-button" href="#contact">START YOUR PROJECT <span aria-hidden="true">↗</span></a>
+<footer class="andino-end" id="site-footer">
+ <div class="andino-end-wrap">
+  <div class="andino-end-cta">
+   <h2>Let’s build something <em>great.</em></h2>
+   <div class="andino-end-cta-copy"><p>Ready to bring your next home improvement project to life? Let’s talk about your ideas.</p><a class="andino-end-btn" href="#contact">GET A FREE ESTIMATE <span aria-hidden="true">↗</span></a></div>
   </div>
-  <div class="footer-refined-info">
-    <div class="footer-refined-identity"><strong>FAMILIA ANDINO</strong><span>HOME SOLUTIONS LLC</span><small>BUILD · REMODEL · IMPROVE</small></div>
-    <nav aria-label="Footer navigation" class="footer-refined-nav">
-      <a href="#top">Home</a><a href="#services">Services</a><a href="gallery.html">Our Work</a><a href="about.html">About Us</a><a href="#contact">Contact</a>
-    </nav>
-    <div class="footer-refined-contact"><a href="tel:+19198575032">(919) 857-5032</a><a href="mailto:gerald.andinohomesolutions@gmail.com">gerald.andinohomesolutions@gmail.com</a><span>Raleigh, North Carolina</span></div>
+  <div class="andino-end-info">
+   <div class="andino-end-identity"><a href="index.html" class="andino-end-brand"><strong>FAMILIA ANDINO</strong><small>HOME SOLUTIONS LLC</small></a></div>
+   <div><h3>Explore</h3><nav class="andino-end-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="#services">Services</a><a href="gallery.html">Our Work</a><a href="about.html">About Us</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav></div>
+   <div class="andino-end-contact"><h3>Get in touch</h3><a href="tel:+19198575032">(919) 857-5032</a><a href="mailto:gerald.andinohomesolutions@gmail.com">gerald.andinohomesolutions@gmail.com</a><span>Raleigh, North Carolina</span></div>
   </div>
-  <div class="footer-refined-bottom"><span>© 2026 Familia Andino Home Solutions LLC. All rights reserved.</span><span>CRAFTED WITH PURPOSE · BUILT TO LAST</span></div>
+  <div class="andino-end-bottom"><span>© 2026 Familia Andino Home Solutions LLC. All rights reserved.</span><a class="andino-end-back" href="#top">Back to top ↑</a></div>
+ </div>
 </footer>
 <script src="script.js"></script>
 </body></html>
