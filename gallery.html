@@ -10,433 +10,203 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=gallery-clean-20261022">
   <style>
-    .gallery-page{background:var(--cream);color:#111;min-height:calc(100vh - 106px);padding:65px 0 90px}
-    .gallery-intro{text-align:center;max-width:760px;margin:0 auto 36px}
-    .gallery-intro .eyebrow{color:#8a672c}
-    .gallery-intro h1{font:600 clamp(52px,6vw,78px)/.98 var(--serif);margin:0 0 16px;letter-spacing:-1px}
-    .gallery-intro h1 em{color:#c58e2d;font-style:italic}
-    .gallery-intro p{font-size:14px;color:#666;margin:0 auto;max-width:620px}
-    .gallery-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .gallery-page-item{position:relative;overflow:hidden;background:#ddd;min-height:260px;border:0;padding:0;text-align:left;font:inherit;cursor:pointer;width:100%}
-    .gallery-page-item img{width:100%;height:310px;display:block;object-fit:cover;transition:transform .45s ease}
-    .gallery-page-item:hover img{transform:scale(1.035)}
-    .gallery-page-caption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 15px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font:500 18px var(--serif)}
-    .gallery-back{text-align:center;margin-top:42px}
-    .gallery-back a{color:#111;font-size:11px;font-weight:800;letter-spacing:1.5px}
-    .gallery-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;display:none;align-items:center;justify-content:center;padding:70px 90px}
-    .gallery-lightbox.open{display:flex}
-    .lightbox-content{max-width:min(1100px,88vw);max-height:84vh;text-align:center}
-    .lightbox-content img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;object-fit:contain;margin:auto;box-shadow:0 20px 70px rgba(0,0,0,.45)}
-    .lightbox-caption{color:#fff;font:500 18px var(--serif);margin-top:16px}
-    .lightbox-close,.lightbox-prev,.lightbox-next{position:absolute;background:transparent;border:0;color:#fff;cursor:pointer;z-index:2}
-    .lightbox-close{top:22px;right:30px;font-size:42px;line-height:1}
-    .lightbox-prev,.lightbox-next{top:50%;transform:translateY(-50%);font-size:34px;padding:20px;color:var(--gold2)}
-    .lightbox-prev{left:24px}.lightbox-next{right:24px}
-    .lightbox-close:hover,.lightbox-prev:hover,.lightbox-next:hover{color:#fff}
-    @media(max-width:950px){.gallery-page-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.gallery-page{padding:54px 0 65px}.gallery-page-grid{grid-template-columns:1fr}.gallery-page-item img{height:270px}.gallery-intro h1{font-size:48px}.gallery-lightbox{padding:60px 45px}.lightbox-prev,.lightbox-next{font-size:25px;padding:10px}.lightbox-prev{left:4px}.lightbox-next{right:4px}.lightbox-close{right:15px;top:14px;font-size:34px}.lightbox-caption{font-size:16px}}
-  </style>
-
-  <style>
-    /* Gallery only: bring header navigation links closer together */
-    @media (min-width: 951px) {
-      body:has(.gallery-page) .site-header { justify-content: center !important; gap: 24px !important; }
-      body:has(.gallery-page) .site-header .nav { margin: 0 !important; gap: 22px !important; flex: 0 0 auto !important; justify-content: flex-start !important; }
-      body:has(.gallery-page) .site-header .nav-right { margin-left: 0 !important; }
-      body:has(.gallery-page) .site-header .header-actions { margin-left: 24px !important; }
-    }
-  </style>
-
-<style>
-/* Gallery desktop: all five links in one compact row, estimate button at far right */
-@media (min-width: 951px) {
-  body:has(.gallery-page) > .site-header {
-    display: flex !important;
-    grid-template-columns: none !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    column-gap: 24px !important;
-    padding: 0 3.2% !important;
-  }
-  body:has(.gallery-page) > .site-header .nav-left,
-  body:has(.gallery-page) > .site-header .nav-right {
-    position: static !important;
-    inset: auto !important;
-    transform: none !important;
-    display: flex !important;
-    flex: 0 0 auto !important;
-    width: max-content !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    gap: 26px !important;
-    justify-content: flex-start !important;
-  }
-  body:has(.gallery-page) > .site-header .header-actions {
-    position: static !important;
-    transform: none !important;
-    margin: 0 0 0 auto !important;
-    flex: 0 0 auto !important;
-  }
-}
-</style>
-
-<style>
-/* Center the five gallery navigation links as one group on desktop */
-@media (min-width: 951px) {
- body:has(.gallery-page) > .site-header { position: relative !important; }
- body:has(.gallery-page) > .site-header .nav-left {
-   margin-left: 0 !important;
- }
- body:has(.gallery-page) > .site-header .nav-right {
-   margin-left: 0 !important;
- }
- body:has(.gallery-page) > .site-header .nav-left,
- body:has(.gallery-page) > .site-header .nav-right {
-   position: relative !important;
-   left: auto !important;
-   right: auto !important;
- }
- body:has(.gallery-page) > .site-header {
-   justify-content: center !important;
- }
- body:has(.gallery-page) > .site-header .header-actions {
-   position: absolute !important;
-   right: 3.2% !important;
-   top: 50% !important;
-   transform: translateY(-50%) !important;
-   margin: 0 !important;
- }
-}
-</style>
-
-<style>
-/* Gallery footer — warm cream, champagne gold, espresso */
-.gallery-footer.gallery-footer-cream{
- background:#f5efe5 !important;color:#302923 !important;
- padding:0 !important;position:relative;overflow:hidden;
- border-top:1px solid #e2d4be !important;
-}
-.gallery-footer-cream .gallery-footer-inner{
- width:min(1500px,calc(100% - 110px)) !important;
- max-width:1500px !important;margin:0 auto !important;
- display:grid !important;grid-template-columns:1.05fr 1.15fr .65fr !important;
- gap:0 !important;align-items:start !important;padding:75px 0 66px !important;
- position:relative;z-index:1;
-}
-.gallery-footer-cream .gallery-footer-cta,
-.gallery-footer-cream .gallery-footer-contact,
-.gallery-footer-cream .gallery-footer-links{
- display:flex !important;flex-direction:column !important;
- align-items:flex-start !important;justify-content:flex-start !important;
- min-width:0 !important;min-height:0 !important;
- padding:0 40px !important;margin:0 !important;
- border:0 !important;background:none !important;
-}
-.gallery-footer-cream .gallery-footer-cta{padding-left:0 !important}
-.gallery-footer-cream .gallery-footer-contact,
-.gallery-footer-cream .gallery-footer-links{border-left:1px solid #d9c6a8 !important}
-.gallery-footer-cream .footer-eyebrow{font:600 12px/1.5 var(--sans) !important;letter-spacing:4px !important;margin:0 0 6px !important;color:#40362c !important}
-.gallery-footer-cream .gallery-footer-cta h2{
- font:italic 600 clamp(58px,5.5vw,88px)/1.1 var(--serif) !important;
- color:#b88943 !important;margin:0 !important;letter-spacing:-2px !important;
-}
-.gallery-footer-cream .footer-gold-rule{width:65px;height:1px;background:#c7a36b;margin:12px 0 19px}
-.gallery-footer-cream .gallery-footer-cta>p:not(.footer-eyebrow){font:400 17px/1.5 var(--sans) !important;color:#4c4640 !important;margin:0 0 21px !important}
-.gallery-footer-cream .footer-estimate{
- display:inline-flex !important;align-items:center;justify-content:space-between;gap:25px;
- background:#b88d51 !important;color:#fff !important;
- padding:17px 23px !important;min-width:280px !important;
- border-radius:5px !important;font:700 12px/1.4 var(--sans) !important;
- letter-spacing:1px !important;box-shadow:0 8px 18px #b88d512b !important;
- text-decoration:none !important;
-}
-.gallery-footer-cream .footer-estimate span{font-size:22px}
-.gallery-footer-cream h3{font:700 13px/1.5 var(--sans) !important;letter-spacing:3px !important;color:#a87938 !important;margin:7px 0 22px !important}
-.gallery-footer-cream .gallery-footer-contact a,
-.gallery-footer-cream .gallery-footer-contact p{
- display:flex !important;align-items:center !important;gap:14px !important;
- font:400 14px/1.5 var(--sans) !important;color:#3b332d !important;
- margin:0 0 18px !important;text-decoration:none !important;overflow-wrap:anywhere;
-}
-.gallery-footer-cream .footer-circle{
- display:inline-flex;align-items:center;justify-content:center;flex:0 0 39px;
- width:39px;height:39px;border:1px solid #d8bc90;border-radius:50%;
- color:#ad7b37;font-size:20px;
-}
-.gallery-footer-cream .gallery-footer-links a{
- display:flex !important;gap:14px !important;align-items:center !important;
- font:500 14px/1.4 var(--sans) !important;color:#3b332d !important;
- margin:0 0 13px !important;text-decoration:none !important;
-}
-.gallery-footer-cream .gallery-footer-links a span{color:#b98c4d;font-size:22px;line-height:1}
-.gallery-footer-cream a:hover{color:#a87938 !important}
-.gallery-footer-cream .gallery-footer-bottom{
- width:100% !important;max-width:none !important;min-height:85px !important;
- padding:24px max(55px,calc((100vw - 1500px)/2)) !important;
- margin:0 !important;border-top:1px solid #cba56f !important;
+/* Horizontal brand lockup, using the original mountain artwork. */
+body:has(.portfolio-page) > header.site-header.site-header {
  display:flex !important;align-items:center !important;justify-content:space-between !important;
- background:transparent !important;color:#544a3f !important;
- font:500 10px/1.6 var(--sans) !important;letter-spacing:1.7px !important;
- text-align:left !important;
+ gap:clamp(20px,3vw,48px);height:112px !important;min-height:112px !important;
+ padding:0 clamp(18px,4vw,70px) !important;background:#f8f5ef !important;
+ border-bottom:1px solid #d8ccbb !important;box-shadow:none !important
 }
-.gallery-footer-cream .footer-backtop{color:#a87938 !important;font-size:27px;text-decoration:none}
-@media(max-width:1000px){
- .gallery-footer-cream .gallery-footer-inner{width:calc(100% - 50px) !important;grid-template-columns:1fr 1fr !important;gap:36px 0 !important;padding:55px 0 !important}
- .gallery-footer-cream .gallery-footer-cta{grid-column:1/-1}
- .gallery-footer-cream .gallery-footer-contact{border-left:0 !important;padding-left:0 !important}
- .gallery-footer-cream .gallery-footer-links{padding-left:30px !important}
- .gallery-footer-cream .gallery-footer-bottom{padding:22px 25px !important}
+body:has(.portfolio-page) > header.site-header .hero-header-name{
+ display:flex;flex:0 0 auto;width:auto;height:auto;justify-content:flex-start;align-items:center;gap:clamp(10px,1.1vw,18px);
+ color:#342317;text-decoration:none;min-width:0
 }
-@media(max-width:600px){
- .gallery-footer-cream .gallery-footer-inner{grid-template-columns:1fr !important;gap:32px !important;width:calc(100% - 42px) !important;padding:45px 0 !important}
- .gallery-footer-cream .gallery-footer-cta,.gallery-footer-cream .gallery-footer-contact,.gallery-footer-cream .gallery-footer-links{grid-column:1 !important;border-left:0 !important;padding:0 !important}
- .gallery-footer-cream .gallery-footer-contact,.gallery-footer-cream .gallery-footer-links{border-top:1px solid #dbc8a9 !important;padding-top:24px !important}
- .gallery-footer-cream .gallery-footer-cta h2{font-size:66px !important}
- .gallery-footer-cream .footer-estimate{min-width:0 !important;width:100% !important}
- .gallery-footer-cream .gallery-footer-bottom{gap:12px !important;font-size:9px !important;letter-spacing:1px !important}
+.hero-header-emblem{display:block;position:relative;overflow:hidden;flex:none;width:clamp(124px,13vw,190px);aspect-ratio:1162/480}
+body:has(.portfolio-page) > header.site-header .hero-header-emblem img{
+ position:absolute;width:100% !important;max-width:none !important;height:auto !important;top:-57% !important;left:0;
+ object-fit:unset;transform:none !important;display:block
 }
-</style>
+body:has(.portfolio-page) > header.site-header .hero-wordmark{
+ display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;
+ border-left:1px solid #b18a52;padding-left:clamp(10px,1.2vw,18px)
+}
+body:has(.portfolio-page) > header.site-header .hero-wordmark strong{
+ font:700 clamp(24px,2.7vw,40px)/1 'Playfair Display',Georgia,serif;letter-spacing:-0.035em;color:#342317
+}
+body:has(.portfolio-page) > header.site-header .hero-wordmark small{
+ display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+ font:600 clamp(8px,1vw,13px)/1.2 'DM Sans',sans-serif;letter-spacing:.15em;color:#342317
+}
+.hero-wordmark small::before,.hero-wordmark small::after{content:"";height:1px;background:#b18a52;flex:1;min-width:8px}
+.hero-header-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,2vw,32px)}
+.hero-header-nav a{font:600 14px/1.3 'DM Sans',sans-serif;text-decoration:none;color:#332a23;white-space:nowrap;padding:8px 0;border-bottom:1px solid transparent}
+.hero-header-nav a:hover,.hero-header-nav a:focus-visible{color:#936a38;border-color:#936a38}
+body:has(.portfolio-page) > header.site-header .hero-header-phone{display:none}
+body:has(.portfolio-page) > header.site-header .hero-header-actions{display:none}
+@media(max-width:1050px){
+ body:has(.portfolio-page) > header.site-header.site-header{height:92px !important;min-height:92px !important;padding:0 clamp(12px,3vw,24px) !important;gap:12px}
+ body:has(.portfolio-page) > header.site-header .hero-header-name{gap:9px}
+ .hero-header-emblem{width:clamp(76px,24vw,144px)}
+ body:has(.portfolio-page) > header.site-header .hero-wordmark{gap:5px;padding-left:9px}
+ body:has(.portfolio-page) > header.site-header .hero-wordmark strong{font-size:clamp(15px,4.05vw,30px)}
+ body:has(.portfolio-page) > header.site-header .hero-wordmark small{font-size:clamp(6px,1.65vw,10px);gap:4px;letter-spacing:.1em}
+ .hero-header-nav{display:none}
+ body:has(.portfolio-page) > header.site-header .hero-header-actions{display:flex;flex:none}
+ body:has(.portfolio-page) > header.site-header .menu-toggle{width:40px !important;height:40px !important;border-radius:4px !important;background:transparent !important;color:#352b23 !important;border-color:#bfae96 !important}
+}
 
-<style>
-/* Gallery footer refinements: remove legacy duplicate labels, restore artwork, solid gold icons */
-.gallery-footer-cream .gallery-footer-contact::before,
-.gallery-footer-cream .gallery-footer-links::before{content:none !important;display:none !important}
-.gallery-footer-cream .gallery-footer-contact h3,
-.gallery-footer-cream .gallery-footer-links h3{text-transform:uppercase !important}
-.gallery-footer-cream .gallery-footer-contact a,
-.gallery-footer-cream .gallery-footer-contact p{gap:15px !important}
-.gallery-footer-cream .gallery-footer-contact .footer-circle{
- color:#aa7a3a !important;border-color:#c6a16d !important;
- background:rgba(195,156,98,.09) !important;
- width:43px !important;height:43px !important;flex:0 0 43px !important;
-}
-.gallery-footer-cream .footer-circle svg{
- width:20px;height:20px;display:block;stroke:#a67635;stroke-width:1.9;
- fill:none;stroke-linecap:round;stroke-linejoin:round;
-}
-.gallery-footer-cream .footer-mountain-art{
- position:absolute;right:-35px;bottom:66px;width:min(34vw,510px);
- color:#c9ae87;opacity:.18;pointer-events:none;z-index:0;
-}
-.gallery-footer-cream .footer-mountain-art svg{display:block;width:100%;height:auto}
-.gallery-footer-cream .gallery-footer-inner{isolation:isolate}
-@media(max-width:1000px){.gallery-footer-cream .footer-mountain-art{width:330px;opacity:.1}}
-@media(max-width:600px){.gallery-footer-cream .footer-mountain-art{width:260px;bottom:75px;opacity:.08}}
-</style>
 
-<style>
-/* Richer, cleaner mountain watermark — gallery footer only */
-.gallery-footer-cream .footer-mountain-art{
- right:-10px !important;bottom:84px !important;
- width:min(31vw,480px) !important;
- color:#b48b54 !important;opacity:.33 !important;
- z-index:0 !important;
-}
-.gallery-footer-cream .footer-mountain-art svg{filter:drop-shadow(0 2px 0 rgba(123,87,43,.07))}
-.gallery-footer-cream .gallery-footer-inner{position:relative !important;z-index:1 !important}
-.gallery-footer-cream .gallery-footer-links{position:relative !important;z-index:2 !important}
-.gallery-footer-cream .gallery-footer-links::after{
- content:"" !important;position:absolute !important;inset:-15px -10px -15px 20px !important;
- background:linear-gradient(90deg,rgba(245,239,229,.95),rgba(245,239,229,.73) 55%,rgba(245,239,229,.18)) !important;
- z-index:-1 !important;pointer-events:none !important;
-}
-@media(max-width:1000px){.gallery-footer-cream .footer-mountain-art{width:330px !important;opacity:.22 !important}}
-@media(max-width:600px){.gallery-footer-cream .footer-mountain-art{width:250px !important;opacity:.15 !important;bottom:75px !important}}
-</style>
 
-<style>
-/* Approved realistic mountain and home artwork — gallery footer */
-.gallery-footer-cream .footer-mountain-art{
- display:none !important;
-}
-.gallery-footer.gallery-footer-cream{
- background-color:#f5efe5 !important;
- background-image:linear-gradient(90deg,#f5efe5 0%,#f5efe5 55%,rgba(245,239,229,.94) 66%,rgba(245,239,229,.45) 82%,rgba(245,239,229,.06) 100%),url("assets/andino-footer-mountains-realistic.webp") !important;
- background-position:center, right center !important;
- background-size:cover,auto 100% !important;
- background-repeat:no-repeat !important;
-}
-.gallery-footer-cream .gallery-footer-links::after{display:none !important}
-.gallery-footer-cream .gallery-footer-bottom{
- background:rgba(245,239,229,.96) !important;
-}
-@media(max-width:1000px){
- .gallery-footer.gallery-footer-cream{
-  background-image:linear-gradient(90deg,rgba(245,239,229,.97),rgba(245,239,229,.78)),url("assets/andino-footer-mountains-realistic.webp") !important;
- }
-}
-@media(max-width:600px){
- .gallery-footer.gallery-footer-cream{
-  background-size:cover,auto 62% !important;
-  background-position:center,right bottom 70px !important;
- }
-}
-</style>
-<style>
-/* Reduce empty space above Project Gallery on mobile */
-@media(max-width:950px){
-  body:has(.gallery-page) > .site-header{height:70px !important;min-height:70px !important}
-  .gallery-page{padding-top:12px !important}
-  .gallery-intro{margin-bottom:28px !important}
-}
-</style>
-<style>
-/* Ensure all gallery image overlays stay hidden, including cached captions */
-.gallery-page-item .gallery-page-caption,
-.gallery-page-item::before,
-.gallery-page-item::after{display:none !important;content:none !important}
+body:has(.portfolio-page) .hero-header-nav a[aria-current="page"]{color:#936a38;border-color:#936a38}
+.portfolio-page{background:#f8f5ef;color:#302820;padding:clamp(32px,4vw,64px) clamp(18px,5vw,80px) clamp(55px,7vw,100px)}
+.portfolio-shell{width:100%;max-width:1550px;margin:0 auto}
+.portfolio-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr);align-items:end;gap:clamp(20px,6vw,90px);padding:8px 0 35px;border-bottom:1px solid #d8ccbb}
+.portfolio-kicker{font:700 11px/1.5 'DM Sans',sans-serif;letter-spacing:.22em;color:#785b3a;margin:0 0 14px}
+.portfolio-intro h1{font:700 clamp(49px,7.5vw,104px)/.99 'DM Sans',sans-serif;letter-spacing:-.062em;color:#2b251f;margin:0}
+.portfolio-intro h1 em{font-style:normal;color:#94703f}
+.portfolio-intro-copy{font:400 clamp(14px,1.2vw,17px)/1.65 'DM Sans',sans-serif;color:#61564b;margin:0 0 5px;max-width:420px}
+.portfolio-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:23px 0 28px}
+.portfolio-filter{font:600 12px/1.35 'DM Sans',sans-serif;color:#493c30;background:transparent;border:1px solid #d6c9b7;border-radius:4px;padding:11px 17px;cursor:pointer;white-space:nowrap}
+.portfolio-filter[aria-pressed=true]{background:#352b23;color:#fffdfa;border-color:#352b23}
+.portfolio-filter:hover:not([aria-pressed=true]){background:#eee6da}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+.portfolio-card{display:block;min-width:0;width:100%;text-align:left;background:transparent;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.portfolio-card[hidden]{display:none!important}
+.portfolio-image{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:7px;background:#eee6da}
+.portfolio-image img{display:block;object-fit:cover;object-position:center;width:100%;height:100%;transition:transform .35s ease}
+.portfolio-card:hover img{transform:scale(1.035)}
+.portfolio-card-info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 4px 12px;border-bottom:1px solid #dfd4c4}
+.portfolio-card-info strong{display:block;font:600 clamp(16px,1.5vw,21px)/1.28 'DM Sans',sans-serif;letter-spacing:-.022em;color:#35291f}
+.portfolio-category{display:block;font:600 10px/1.4 'DM Sans',sans-serif;letter-spacing:.075em;text-transform:uppercase;color:#896a41;margin-bottom:5px}
+.portfolio-arrow{font-size:20px;color:#94703f}
+.portfolio-more-wrap{text-align:center;padding-top:35px}
+.portfolio-more{background:#352b23;color:#fffdfa;border:1px solid #352b23;border-radius:4px;padding:15px 27px;font:700 12px/1.4 'DM Sans',sans-serif;letter-spacing:.055em;cursor:pointer}
+.portfolio-more[hidden]{display:none}
+.portfolio-filter:focus-visible,.portfolio-card:focus-visible,.portfolio-more:focus-visible{outline:2px solid #936a38;outline-offset:4px}
+.gallery-lightbox{position:fixed;inset:0;background:rgba(25,20,16,.96);z-index:9999;display:none;align-items:center;justify-content:center;padding:60px 72px}
+.gallery-lightbox.open{display:flex}
+.lightbox-content{max-width:min(1100px,86vw);max-height:85vh;text-align:center}
+.lightbox-content img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;object-fit:contain;margin:auto}
+.lightbox-caption{color:#fff;font:500 16px/1.5 'DM Sans',sans-serif;margin-top:12px}
+.lightbox-close,.lightbox-prev,.lightbox-next{position:absolute;background:transparent;border:0;color:#fff;cursor:pointer;z-index:2}
+.lightbox-close{top:16px;right:25px;font-size:40px;line-height:1;padding:8px}
+.lightbox-prev,.lightbox-next{top:50%;transform:translateY(-50%);font-size:32px;padding:15px}
+.lightbox-prev{left:12px}.lightbox-next{right:12px}
+@media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-intro{grid-template-columns:1fr;gap:15px}.portfolio-intro-copy{max-width:620px}}
+@media(max-width:560px){.portfolio-page{padding-top:24px}.portfolio-intro{padding-bottom:22px}.portfolio-intro h1{font-size:clamp(46px,12vw,64px)}.portfolio-grid{grid-template-columns:1fr;gap:23px}.portfolio-filters{gap:7px;padding:18px 0 23px}.portfolio-filter{font-size:11px;padding:9px 12px}.portfolio-image{aspect-ratio:4/3}.portfolio-card-info{padding:11px 2px}.gallery-lightbox{padding:55px 35px}.lightbox-prev,.lightbox-next{font-size:24px;padding:6px}.lightbox-prev{left:3px}.lightbox-next{right:3px}.lightbox-close{right:10px;top:10px;font-size:32px}}
+@media(prefers-reduced-motion:reduce){.portfolio-image img{transition:none}}
 </style>
 </head>
 <body>
 <header class="site-header" id="top">
-  <nav class="nav nav-left">
-    <a href="index.html">Home</a>
-    <a href="index.html#services">Services</a>
-    <a class="active" href="gallery.html">Our Work</a>
-  </nav>
-  <nav class="nav nav-right">
-    <a href="about.html">About Us</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
-  <div class="header-actions">
-    <a class="gold-btn header-quote" href="index.html#contact">Get a Free Estimate</a>
-  </div>
-  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  
+
+
+  
+
+  <a class="hero-header-name" href="index.html" aria-label="Familia Andino Home Solutions home"><span class="hero-header-emblem" aria-hidden="true"><img src="assets/Familia%20Andino%20Mountain%20Home%20Emblem.png" alt=""></span><span class="hero-wordmark"><strong>FAMILIA ANDINO</strong><small>HOME SOLUTIONS LLC</small></span></a>
+  <nav class="hero-header-nav" aria-label="Main navigation"><a href="index.html#services">Services</a><a href="gallery.html" aria-current="page">Our Work</a><a href="about.html">About Us</a><a href="index.html#reviews">Reviews</a><a href="index.html#contact">Contact</a></nav>
+  <a class="hero-header-phone" href="tel:+19198575032">(919) 857-5032</a>
+  <div class="hero-header-actions"><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation-drawer">☰</button></div>
 </header>
-<main>
-  <section class="gallery-page">
-    <div class="container">
-      <div class="gallery-intro">
-        <p class="eyebrow">OUR WORK</p>
-        <h1>Project <em>Gallery</em></h1>
-        <p>A look at some of the homes, spaces, and custom projects we've built and transformed.</p>
-      </div>
-      <div class="gallery-page-grid">
-        <button class="gallery-page-item" type="button" data-full="assets/work-media-wall.jpg" data-caption="Custom Media Wall"><img src="assets/work-media-wall.jpg" alt="Custom media wall project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-shower-remodel.jpg" data-caption="Bathroom Remodeling"><img src="assets/work-shower-remodel.jpg" alt="Bathroom remodeling project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-kitchen-remodel.jpg" data-caption="Kitchen Remodeling"><img src="assets/work-kitchen-remodel.jpg" alt="Kitchen remodeling project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-microwave-cabinet.jpg" data-caption="Custom Cabinet Work"><img src="assets/work-microwave-cabinet.jpg" alt="Custom kitchen cabinet project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/service-trim-design.png" data-caption="Trim Design"><img src="assets/service-trim-design.png" alt="Custom trim design project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-screened-porch.jpg" data-caption="Screened Porch"><img src="assets/work-screened-porch.jpg" alt="Screened porch project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-deck-complete.jpg" data-caption="Custom Deck"><img src="assets/work-deck-complete.jpg" alt="Custom deck project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-deck-progress.jpg" data-caption="Deck — In Progress"><img src="assets/work-deck-progress.jpg" alt="Deck construction in progress"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-deck-finished.jpg" data-caption="Completed Deck &amp; Porch"><img src="assets/work-deck-finished.jpg" alt="Completed deck and porch project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-shower-remodel-detail.png" data-caption="Custom Shower Remodel"><img src="assets/work-shower-remodel-detail.png" alt="Custom shower remodel project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/work-built-in-cabinet.png" data-caption="Custom Built-In Cabinetry"><img src="assets/work-built-in-cabinet.png" alt="Custom built-in cabinetry project"></button>
-<button class="gallery-page-item" type="button" data-full="assets/work-blue-tile-bathroom.jpeg" data-caption="Blue Tile Bathroom Remodel"><img src="assets/work-blue-tile-bathroom.jpeg" alt="Blue Tile Bathroom Remodel"></button>      <button class="gallery-page-item" type="button" data-full="assets/3EF03AAA-7D63-4F49-98DA-00A0A1B15DEA.jpg" data-caption="Custom Built-In Cabinetry"><img src="assets/3EF03AAA-7D63-4F49-98DA-00A0A1B15DEA.jpg" alt="Custom built-in cabinetry project"></button>
-      <button class="gallery-page-item" type="button" data-full="assets/64C4D97D-D3A0-4A70-8305-4C3FEB9F6BF6.jpg" data-caption="Custom Trim Design"><img src="assets/64C4D97D-D3A0-4A70-8305-4C3FEB9F6BF6.jpg" alt="Custom trim design project"></button>
-      <button class="gallery-page-item" type="button" data-full="assets/D488FA95-BC57-4234-8FA3-9D5AB69C8551.jpg" data-caption="Custom Deck Addition"><img src="assets/D488FA95-BC57-4234-8FA3-9D5AB69C8551.jpg" alt="Custom deck addition project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 8, 2026, 01_44_57 PM.jpg" data-caption="Custom Built-In Entertainment Center"><img src="assets/ChatGPT Image Oct 8, 2026, 01_44_57 PM.jpg" alt="Custom built-in entertainment center"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 8, 2026, 01_45_01 PM.jpg" data-caption="Custom Built-In Cabinetry"><img src="assets/ChatGPT Image Oct 8, 2026, 01_45_01 PM.jpg" alt="Custom built-in cabinetry project"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 19, 2026, 12_24_40 PM.jpg" data-caption="Custom Media Wall"><img src="assets/ChatGPT Image Oct 19, 2026, 12_24_40 PM.jpg" alt="Custom media wall project"></button>
-<button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 19, 2026, 12_24_46 PM.jpg" data-caption="Custom Kids' Climbing Wall"><img src="assets/ChatGPT Image Oct 19, 2026, 12_24_46 PM.jpg" alt="Custom indoor climbing wall"></button>
-<button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 19, 2026, 12_24_52 PM.jpg" data-caption="Custom Exterior Stairs"><img src="assets/ChatGPT Image Oct 19, 2026, 12_24_52 PM.jpg" alt="Custom exterior wooden stairs"></button>
-<button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 19, 2026, 12_24_56 PM.jpg" data-caption="Custom Shed Construction"><img src="assets/ChatGPT Image Oct 19, 2026, 12_24_56 PM.jpg" alt="Custom shed construction project"></button>
-<button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 19, 2026, 12_25_01 PM.jpg" data-caption="Shed Deck and Stairs"><img src="assets/ChatGPT Image Oct 19, 2026, 12_25_01 PM.jpg" alt="Shed with custom wooden deck and stairs"></button>
-<button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 19, 2026, 12_25_05 PM.jpg" data-caption="Custom Shed Deck"><img src="assets/ChatGPT Image Oct 19, 2026, 12_25_05 PM.jpg" alt="Custom deck beside shed"></button>
-<button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Oct 19, 2026, 12_25_14 PM.jpg" data-caption="Completed Shed Deck"><img src="assets/ChatGPT Image Oct 19, 2026, 12_25_14 PM.jpg" alt="Completed shed deck and stairs"></button>
-              <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 03_41_35 PM.jpg" data-caption="Poolside Patio & Hardscaping"><img src="assets/ChatGPT Image Nov 3, 2026, 03_41_35 PM.jpg" alt="Poolside Patio & Hardscaping photo 1" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 03_41_47 PM.jpg" data-caption="Poolside Patio & Hardscaping"><img src="assets/ChatGPT Image Nov 3, 2026, 03_41_47 PM.jpg" alt="Poolside Patio & Hardscaping photo 2" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 03_41_53 PM.jpg" data-caption="Poolside Patio & Hardscaping"><img src="assets/ChatGPT Image Nov 3, 2026, 03_41_53 PM.jpg" alt="Poolside Patio & Hardscaping photo 3" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 03_42_01 PM.jpg" data-caption="Custom Deck & Outdoor Living"><img src="assets/ChatGPT Image Nov 3, 2026, 03_42_01 PM.jpg" alt="Custom Deck & Outdoor Living photo 4" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 03_42_07 PM.jpg" data-caption="Custom Deck & Outdoor Living"><img src="assets/ChatGPT Image Nov 3, 2026, 03_42_07 PM.jpg" alt="Custom Deck & Outdoor Living photo 5" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 03_42_14 PM.jpg" data-caption="Custom Deck & Outdoor Living"><img src="assets/ChatGPT Image Nov 3, 2026, 03_42_14 PM.jpg" alt="Custom Deck & Outdoor Living photo 6" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 03_42_19 PM.jpg" data-caption="Custom Deck & Outdoor Living"><img src="assets/ChatGPT Image Nov 3, 2026, 03_42_19 PM.jpg" alt="Custom Deck & Outdoor Living photo 7" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 03_43_01 PM.jpg" data-caption="Custom Built-In Cabinetry"><img src="assets/ChatGPT Image Nov 3, 2026, 03_43_01 PM.jpg" alt="Custom Built-In Cabinetry photo 8" loading="lazy"></button>
-              <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 04_46_51 PM.jpg" data-caption="Custom Walk-In Closet &amp; Storage"><img src="assets/ChatGPT Image Nov 3, 2026, 04_46_51 PM.jpg" alt="Custom walk-in closet and storage — view 1" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 04_46_59 PM.jpg" data-caption="Custom Walk-In Closet &amp; Storage"><img src="assets/ChatGPT Image Nov 3, 2026, 04_46_59 PM.jpg" alt="Custom walk-in closet and storage — view 2" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 04_47_08 PM.jpg" data-caption="Custom Walk-In Closet &amp; Storage"><img src="assets/ChatGPT Image Nov 3, 2026, 04_47_08 PM.jpg" alt="Custom walk-in closet and storage — view 3" loading="lazy"></button>
-        <button class="gallery-page-item" type="button" data-full="assets/ChatGPT Image Nov 3, 2026, 04_47_15 PM.jpg" data-caption="Custom Walk-In Closet &amp; Storage"><img src="assets/ChatGPT Image Nov 3, 2026, 04_47_15 PM.jpg" alt="Custom walk-in closet and storage — view 4" loading="lazy"></button>
-      </div>
-
-
-
-
-      <div class="gallery-back"><a href="index.html">← BACK TO HOME</a></div>
-    </div>
-  </section>
-  <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button>
-    <button class="lightbox-prev" type="button" aria-label="Previous photo">&#8592;</button>
-    <div class="lightbox-content"><img id="lightboxImage" src="" alt=""><div id="lightboxCaption" class="lightbox-caption"></div></div>
-    <button class="lightbox-next" type="button" aria-label="Next photo">&#8594;</button>
+<main><section class="portfolio-page"><div class="portfolio-shell">
+<div class="portfolio-intro"><div><p class="portfolio-kicker">OUR WORK · RALEIGH, NC</p><h1>Project <em>gallery.</em></h1></div><p class="portfolio-intro-copy">Explore the homes, spaces, and custom projects we’ve transformed. Select a category or tap a photo for a closer look.</p></div>
+<div class="portfolio-filters" role="group" aria-label="Filter projects">
+<button class="portfolio-filter" type="button" data-filter="all" aria-pressed="true">All projects</button>
+<button class="portfolio-filter" type="button" data-filter="remodel" aria-pressed="false">Kitchen &amp; bath</button>
+<button class="portfolio-filter" type="button" data-filter="carpentry" aria-pressed="false">Custom carpentry</button>
+<button class="portfolio-filter" type="button" data-filter="outdoor" aria-pressed="false">Outdoor living</button>
+<button class="portfolio-filter" type="button" data-filter="interior" aria-pressed="false">Interior details</button>
+</div><div class="portfolio-grid">
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/work-media-wall.jpg" data-caption="Custom Media Wall"><span class="portfolio-image"><img src="assets/work-media-wall.jpg" alt="Custom media wall project" loading="eager" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Media Wall</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="remodel" data-full="assets/work-shower-remodel.jpg" data-caption="Bathroom Remodeling"><span class="portfolio-image"><img src="assets/work-shower-remodel.jpg" alt="Bathroom remodeling project" loading="eager" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Kitchen &amp; bath</span><strong>Bathroom Remodeling</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="remodel" data-full="assets/work-kitchen-remodel.jpg" data-caption="Kitchen Remodeling"><span class="portfolio-image"><img src="assets/work-kitchen-remodel.jpg" alt="Kitchen remodeling project" loading="eager" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Kitchen &amp; bath</span><strong>Kitchen Remodeling</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/work-microwave-cabinet.jpg" data-caption="Custom Cabinet Work"><span class="portfolio-image"><img src="assets/work-microwave-cabinet.jpg" alt="Custom kitchen cabinet project" loading="eager" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Cabinet Work</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="interior" data-full="assets/service-trim-design.png" data-caption="Trim Design"><span class="portfolio-image"><img src="assets/service-trim-design.png" alt="Custom trim design project" loading="eager" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Interior details</span><strong>Trim Design</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/work-screened-porch.jpg" data-caption="Screened Porch"><span class="portfolio-image"><img src="assets/work-screened-porch.jpg" alt="Screened porch project" loading="eager" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Screened Porch</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/work-deck-complete.jpg" data-caption="Custom Deck"><span class="portfolio-image"><img src="assets/work-deck-complete.jpg" alt="Custom deck project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Deck</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/work-deck-progress.jpg" data-caption="Deck — In Progress"><span class="portfolio-image"><img src="assets/work-deck-progress.jpg" alt="Deck construction in progress" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Deck — In Progress</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/work-deck-finished.jpg" data-caption="Completed Deck &amp; Porch"><span class="portfolio-image"><img src="assets/work-deck-finished.jpg" alt="Completed deck and porch project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Completed Deck &amp; Porch</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="remodel" data-full="assets/work-shower-remodel-detail.png" data-caption="Custom Shower Remodel"><span class="portfolio-image"><img src="assets/work-shower-remodel-detail.png" alt="Custom shower remodel project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Kitchen &amp; bath</span><strong>Custom Shower Remodel</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/work-built-in-cabinet.png" data-caption="Custom Built-In Cabinetry"><span class="portfolio-image"><img src="assets/work-built-in-cabinet.png" alt="Custom built-in cabinetry project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Built-In Cabinetry</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="remodel" data-full="assets/work-blue-tile-bathroom.jpeg" data-caption="Blue Tile Bathroom Remodel"><span class="portfolio-image"><img src="assets/work-blue-tile-bathroom.jpeg" alt="Blue Tile Bathroom Remodel" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Kitchen &amp; bath</span><strong>Blue Tile Bathroom Remodel</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/3EF03AAA-7D63-4F49-98DA-00A0A1B15DEA.jpg" data-caption="Custom Built-In Cabinetry"><span class="portfolio-image"><img src="assets/3EF03AAA-7D63-4F49-98DA-00A0A1B15DEA.jpg" alt="Custom built-in cabinetry project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Built-In Cabinetry</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="interior" data-full="assets/64C4D97D-D3A0-4A70-8305-4C3FEB9F6BF6.jpg" data-caption="Custom Trim Design"><span class="portfolio-image"><img src="assets/64C4D97D-D3A0-4A70-8305-4C3FEB9F6BF6.jpg" alt="Custom trim design project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Interior details</span><strong>Custom Trim Design</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/D488FA95-BC57-4234-8FA3-9D5AB69C8551.jpg" data-caption="Custom Deck Addition"><span class="portfolio-image"><img src="assets/D488FA95-BC57-4234-8FA3-9D5AB69C8551.jpg" alt="Custom deck addition project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Deck Addition</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/ChatGPT Image Oct 8, 2026, 01_44_57 PM.jpg" data-caption="Custom Built-In Entertainment Center"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 8, 2026, 01_44_57 PM.jpg" alt="Custom built-in entertainment center" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Built-In Entertainment Center</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/ChatGPT Image Oct 8, 2026, 01_45_01 PM.jpg" data-caption="Custom Built-In Cabinetry"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 8, 2026, 01_45_01 PM.jpg" alt="Custom built-in cabinetry project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Built-In Cabinetry</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/ChatGPT Image Oct 19, 2026, 12_24_40 PM.jpg" data-caption="Custom Media Wall"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 19, 2026, 12_24_40 PM.jpg" alt="Custom media wall project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Media Wall</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="interior" data-full="assets/ChatGPT Image Oct 19, 2026, 12_24_46 PM.jpg" data-caption="Custom Kids' Climbing Wall"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 19, 2026, 12_24_46 PM.jpg" alt="Custom indoor climbing wall" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Interior details</span><strong>Custom Kids' Climbing Wall</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Oct 19, 2026, 12_24_52 PM.jpg" data-caption="Custom Exterior Stairs"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 19, 2026, 12_24_52 PM.jpg" alt="Custom exterior wooden stairs" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Exterior Stairs</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Oct 19, 2026, 12_24_56 PM.jpg" data-caption="Custom Shed Construction"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 19, 2026, 12_24_56 PM.jpg" alt="Custom shed construction project" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Shed Construction</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Oct 19, 2026, 12_25_01 PM.jpg" data-caption="Shed Deck and Stairs"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 19, 2026, 12_25_01 PM.jpg" alt="Shed with custom wooden deck and stairs" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Shed Deck and Stairs</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Oct 19, 2026, 12_25_05 PM.jpg" data-caption="Custom Shed Deck"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 19, 2026, 12_25_05 PM.jpg" alt="Custom deck beside shed" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Shed Deck</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Oct 19, 2026, 12_25_14 PM.jpg" data-caption="Completed Shed Deck"><span class="portfolio-image"><img src="assets/ChatGPT Image Oct 19, 2026, 12_25_14 PM.jpg" alt="Completed shed deck and stairs" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Completed Shed Deck</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Nov 3, 2026, 03_41_35 PM.jpg" data-caption="Poolside Patio & Hardscaping"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 03_41_35 PM.jpg" alt="Poolside Patio & Hardscaping photo 1" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Poolside Patio & Hardscaping</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Nov 3, 2026, 03_41_47 PM.jpg" data-caption="Poolside Patio & Hardscaping"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 03_41_47 PM.jpg" alt="Poolside Patio & Hardscaping photo 2" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Poolside Patio & Hardscaping</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Nov 3, 2026, 03_41_53 PM.jpg" data-caption="Poolside Patio & Hardscaping"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 03_41_53 PM.jpg" alt="Poolside Patio & Hardscaping photo 3" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Poolside Patio & Hardscaping</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Nov 3, 2026, 03_42_01 PM.jpg" data-caption="Custom Deck & Outdoor Living"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 03_42_01 PM.jpg" alt="Custom Deck & Outdoor Living photo 4" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Deck & Outdoor Living</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Nov 3, 2026, 03_42_07 PM.jpg" data-caption="Custom Deck & Outdoor Living"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 03_42_07 PM.jpg" alt="Custom Deck & Outdoor Living photo 5" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Deck & Outdoor Living</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Nov 3, 2026, 03_42_14 PM.jpg" data-caption="Custom Deck & Outdoor Living"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 03_42_14 PM.jpg" alt="Custom Deck & Outdoor Living photo 6" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Deck & Outdoor Living</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="outdoor" data-full="assets/ChatGPT Image Nov 3, 2026, 03_42_19 PM.jpg" data-caption="Custom Deck & Outdoor Living"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 03_42_19 PM.jpg" alt="Custom Deck & Outdoor Living photo 7" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Outdoor living</span><strong>Custom Deck & Outdoor Living</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/ChatGPT Image Nov 3, 2026, 03_43_01 PM.jpg" data-caption="Custom Built-In Cabinetry"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 03_43_01 PM.jpg" alt="Custom Built-In Cabinetry photo 8" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Built-In Cabinetry</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/ChatGPT Image Nov 3, 2026, 04_46_51 PM.jpg" data-caption="Custom Walk-In Closet &amp; Storage"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 04_46_51 PM.jpg" alt="Custom walk-in closet and storage — view 1" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Walk-In Closet &amp; Storage</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/ChatGPT Image Nov 3, 2026, 04_46_59 PM.jpg" data-caption="Custom Walk-In Closet &amp; Storage"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 04_46_59 PM.jpg" alt="Custom walk-in closet and storage — view 2" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Walk-In Closet &amp; Storage</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/ChatGPT Image Nov 3, 2026, 04_47_08 PM.jpg" data-caption="Custom Walk-In Closet &amp; Storage"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 04_47_08 PM.jpg" alt="Custom walk-in closet and storage — view 3" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Walk-In Closet &amp; Storage</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+        <button class="portfolio-card" type="button" data-category="carpentry" data-full="assets/ChatGPT Image Nov 3, 2026, 04_47_15 PM.jpg" data-caption="Custom Walk-In Closet &amp; Storage"><span class="portfolio-image"><img src="assets/ChatGPT Image Nov 3, 2026, 04_47_15 PM.jpg" alt="Custom walk-in closet and storage — view 4" loading="lazy" decoding="async"></span><span class="portfolio-card-info"><span><span class="portfolio-category">Custom carpentry</span><strong>Custom Walk-In Closet &amp; Storage</strong></span><span class="portfolio-arrow" aria-hidden="true">↗</span></span></button>
+</div><div class="portfolio-more-wrap"><button class="portfolio-more" type="button" hidden>LOAD MORE PROJECTS ↓</button></div>
+</div></section>
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Project photo" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close photo">&times;</button><button class="lightbox-prev" type="button" aria-label="Previous photo">&#8592;</button><div class="lightbox-content"><img id="lightboxImage" alt=""><div id="lightboxCaption" class="lightbox-caption"></div></div><button class="lightbox-next" type="button" aria-label="Next photo">&#8594;</button></div></main>
+<footer class="footer footer-refined">
+  <div class="footer-refined-main">
+    
+    <h2>Excellence in <em>Every Detail.</em></h2>
+    <div class="footer-refined-rule" aria-hidden="true"></div>
+    <p class="footer-refined-intro">Thoughtfully crafted spaces. Timeless quality. A home you'll love for years to come.</p>
+    <a class="footer-refined-button" href="index.html#contact">START YOUR PROJECT <span aria-hidden="true">↗</span></a>
   </div>
-</main>
-<footer class="gallery-footer gallery-footer-cream" id="gallery-footer">
-  <div class="footer-mountain-art" aria-hidden="true"><svg viewBox="0 0 650 360" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="489" cy="98" r="76" stroke="currentColor" stroke-width="3"/><path d="M30 284 173 123l62 71 86-135 110 143 52-67 139 149M130 216l43-93 38 61m72-56 38-69 47 75m-104 149 77-82 77 82m-125-25 49-48 50 48" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M242 287 329 203l90 84M264 287v-42l65-56 68 56v42m-86 0v-39h37v39m-18-100v-25" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 288v-80m-24 40 24-50 24 50m-39-21 15-45 15 45m409 61v-95m-30 53 30-66 30 66m-44-23 14-61 14 61M15 288h625" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="gallery-footer-inner">
-    <div class="gallery-footer-cta">
-      <p class="footer-eyebrow">LET'S BUILD SOMETHING</p>
-      <h2>Together</h2>
-      <div class="footer-gold-rule"></div>
-      <p>Get in touch today for a free estimate.</p>
-      <a href="index.html#contact" class="footer-estimate">GET A FREE ESTIMATE <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="gallery-footer-contact">
-      <h3>CONTACT US</h3>
-      <a href="tel:+19198575032"><span class="footer-circle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 4 6c-1.3 1.3.1 5.6 4.2 9.8s8.4 5.5 9.7 4.2l2.5-2.6-5-4-2.4 2.3a16 16 0 0 1-4.7-4.7l2.3-2.4-4-5Z"/></svg></span>(919) 857-5032</a>
-      <a href="mailto:gerald.andinohomesolutions@gmail.com"><span class="footer-circle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></span>gerald.andinohomesolutions@gmail.com</a>
-      <p><span class="footer-circle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-13a7 7 0 0 0-14 0c0 5.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>Raleigh, NC</p>
-    </div>
-    <nav class="gallery-footer-links" aria-label="Footer navigation">
-      <h3>QUICK LINKS</h3>
-      <a href="index.html">HOME <span aria-hidden="true">›</span></a>
-      <a href="index.html#services">SERVICES <span aria-hidden="true">›</span></a>
-      <a href="gallery.html">OUR WORK <span aria-hidden="true">›</span></a>
-      <a href="about.html">ABOUT US <span aria-hidden="true">›</span></a>
-      <a href="index.html#contact">CONTACT <span aria-hidden="true">›</span></a>
+  <div class="footer-refined-info">
+    <div class="footer-refined-identity"><strong>FAMILIA ANDINO</strong><span>HOME SOLUTIONS LLC</span><small>BUILD · REMODEL · IMPROVE</small></div>
+    <nav aria-label="Footer navigation" class="footer-refined-nav">
+      <a href="index.html#top">Home</a><a href="index.html#services">Services</a><a href="gallery.html">Our Work</a><a href="about.html">About Us</a><a href="index.html#contact">Contact</a>
     </nav>
+    <div class="footer-refined-contact"><a href="tel:+19198575032">(919) 857-5032</a><a href="mailto:gerald.andinohomesolutions@gmail.com">gerald.andinohomesolutions@gmail.com</a><span>Raleigh, North Carolina</span></div>
   </div>
-  <div class="gallery-footer-bottom">
-    <span>© 2026 FAMILIA ANDINO HOME SOLUTIONS LLC. ALL RIGHTS RESERVED.</span>
-    <a class="footer-backtop" href="#top" aria-label="Back to top">↑</a>
-  </div>
+  <div class="footer-refined-bottom"><span>© 2026 Familia Andino Home Solutions LLC. All rights reserved.</span><span>CRAFTED WITH PURPOSE · BUILT TO LAST</span></div>
 </footer>
-
 <script>
-(function(){
-  const box=document.getElementById('galleryLightbox'),
-        image=document.getElementById('lightboxImage'),
-        caption=document.getElementById('lightboxCaption');
-
-  const items=[...document.querySelectorAll('.gallery-page-item')];
-  let current=0;
-
-  function show(i){
-    current=(i+items.length)%items.length;
-    const item=items[current];
-    image.src=item.dataset.full;
-    image.alt=item.querySelector('img').alt;
-    caption.textContent=item.dataset.caption;
-    box.classList.add('open');
-    box.setAttribute('aria-hidden','false');
-    document.body.style.overflow='hidden';
-  }
-
-  function close(){
-    box.classList.remove('open');
-    box.setAttribute('aria-hidden','true');
-    document.body.style.overflow='';
-    image.src='';
-  }
-
-  items.forEach((item,i)=>item.addEventListener('click',()=>show(i)));
-
-  document.querySelector('.lightbox-close').addEventListener('click',close);
-  document.querySelector('.lightbox-prev').addEventListener('click',()=>show(current-1));
-  document.querySelector('.lightbox-next').addEventListener('click',()=>show(current+1));
-
-  box.addEventListener('click',e=>{
-    if(e.target===box) close();
-  });
-
-  document.addEventListener('keydown',e=>{
-    if(!box.classList.contains('open')) return;
-    if(e.key==='Escape') close();
-    if(e.key==='ArrowLeft') show(current-1);
-    if(e.key==='ArrowRight') show(current+1);
-  });
+(() => {
+ const cards = Array.from(document.querySelectorAll('.portfolio-card'));
+ const filters = Array.from(document.querySelectorAll('.portfolio-filter'));
+ const more = document.querySelector('.portfolio-more');
+ const box = document.getElementById('galleryLightbox');
+ const image = document.getElementById('lightboxImage');
+ const caption = document.getElementById('lightboxCaption');
+ let category='all', limit=9, visible=[], current=0, lastFocused=null;
+ function render(){
+  const matching=cards.filter(c=>category==='all'||c.dataset.category===category);
+  visible=matching.slice(0,limit);
+  cards.forEach(c=>c.hidden=!visible.includes(c));
+  more.hidden=visible.length>=matching.length;
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
+ }
+ filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;limit=9;render()}));
+ more.addEventListener('click',()=>{const previous=visible.length;limit+=9;render();if(more.hidden&&visible[previous])visible[previous].focus()});
+ function show(i){
+  if(!visible.length)return;
+  current=(i+visible.length)%visible.length;
+  const card=visible[current];image.src=card.dataset.full;image.alt=card.querySelector('img').alt;caption.textContent=card.dataset.caption;
+  if(!box.classList.contains('open')){lastFocused=document.activeElement;box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';box.querySelector('.lightbox-close').focus()}
+ }
+ function close(){box.classList.remove('open');box.setAttribute('aria-hidden','true');document.body.style.overflow='';image.removeAttribute('src');lastFocused?.focus()}
+ cards.forEach(c=>c.addEventListener('click',()=>show(visible.indexOf(c))));
+ box.querySelector('.lightbox-close').addEventListener('click',close);
+ box.querySelector('.lightbox-prev').addEventListener('click',()=>show(current-1));
+ box.querySelector('.lightbox-next').addEventListener('click',()=>show(current+1));
+ box.addEventListener('click',e=>{if(e.target===box)close()});
+ document.addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1);if(e.key==='Tab'){const controls=Array.from(box.querySelectorAll('button'));const i=controls.indexOf(document.activeElement);if((e.shiftKey&&i===0)||(!e.shiftKey&&i===controls.length-1)){e.preventDefault();controls[e.shiftKey?controls.length-1:0].focus()}}});
+ render();
 })();
 </script>
-
 <script src="script.js"></script>
+</body></html>
