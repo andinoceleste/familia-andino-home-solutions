@@ -6,7 +6,8 @@ document.querySelectorAll('.site-header').forEach((header,index)=>{
  drawer.className='mobile-slide-drawer';
  drawer.id='site-navigation-drawer';
  drawer.setAttribute('aria-label','Mobile navigation');
- drawer.innerHTML='<a href="index.html">Home</a><a href="index.html#services">Services</a><a href="gallery.html">Our Work</a><a href="about.html">About Us</a><a href="index.html#contact">Contact</a><a class="drawer-estimate" href="index.html#contact">Get a Free Estimate →</a>';
+ drawer.innerHTML='<a href="index.html">Home</a><a href="services.html">Services</a><a href="gallery.html">Our Work</a><a href="about.html">About Us</a><a href="index.html#contact">Contact</a><a class="drawer-estimate" href="index.html#contact">Get a Free Estimate →</a>';
+ if(/\/services(?:\.html)?\/?$/.test(location.pathname)) drawer.querySelector('a[href="services.html"]').setAttribute("aria-current","page");
  document.body.appendChild(drawer);
  const backdrop=document.createElement('div');
  backdrop.className='mobile-drawer-backdrop';
