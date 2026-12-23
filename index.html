@@ -186,6 +186,57 @@ body:has(.hero-modern) > header.site-header .hero-header-actions{display:none}
 @media(max-width:850px){.andino-end-cta{grid-template-columns:1fr;gap:18px}.andino-end-info{grid-template-columns:1fr 1fr;gap:25px}.andino-end-identity{grid-column:1/-1}.andino-end-nav{grid-template-columns:1fr 1fr}.andino-end-cta-copy p{max-width:540px}}
 @media(max-width:520px){.andino-end-wrap{width:calc(100% - 40px)}.andino-end-cta{padding:38px 0 30px}.andino-end-cta h2{font-size:42px!important}.andino-end-cta-copy p{font-size:14px;margin-bottom:15px}.andino-end-info{grid-template-columns:1fr;padding:28px 0;gap:24px}.andino-end-identity{grid-column:auto}.andino-end-nav{max-width:280px}.andino-end-bottom{align-items:flex-start;font-size:10px}.andino-end-brand strong{font-size:25px}}
 </style>
+<style>
+/* Simplified split hero: one real project image, original copy and links. */
+.hero-premium.hero-editorial.hero-centered-cream.hero-modern.hero-split {
+ padding:clamp(32px,4vw,68px) clamp(20px,4.5vw,80px) !important;
+}
+.hero-split .hero-split-layout {
+ display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);
+ gap:clamp(28px,3.3vw,60px);align-items:center;max-width:1550px;margin:0 auto;
+}
+.hero-modern.hero-centered-cream.hero-split .hero-editorial-content {
+ display:flex !important;flex-direction:column !important;align-items:flex-start !important;
+ justify-content:center !important;gap:clamp(20px,2vw,34px) !important;
+ width:100% !important;max-width:none !important;min-width:0 !important;
+ margin:0 !important;padding:0 !important;transform:none !important;
+}
+.hero-split .hero-heading-block,.hero-split .hero-intro-block {width:100%}
+.hero-modern.hero-centered-cream.hero-split .hero-editorial-eyebrow {
+ font-size:clamp(11px,.85vw,13px) !important;letter-spacing:1.6px !important;margin:0 0 24px !important;
+}
+.hero-premium.hero-modern.hero-centered-cream.hero-split h1 {
+ font-size:clamp(43px,4.25vw,76px) !important;line-height:1.08 !important;letter-spacing:-.055em !important;
+}
+.hero-modern.hero-centered-cream.hero-split .hero-editorial-description {
+ font-size:clamp(16px,1.25vw,20px) !important;line-height:1.65 !important;max-width:100% !important;margin:0 0 28px !important;
+}
+.hero-split .hero-refresh-actions {gap:16px 22px;align-items:center}
+.hero-split .hero-refresh-secondary {white-space:nowrap;font-size:12px}
+.hero-modern.hero-centered-cream.hero-split .hero-editorial-cta {
+ padding:18px 22px !important;font-size:12px !important;min-height:54px;white-space:nowrap;
+}
+.hero-split .hero-featured-project {
+ margin:0;min-width:0;height:clamp(420px,43vw,720px);overflow:hidden;
+ border-radius:12px;background:#e7dfd2;
+}
+.hero-split .hero-featured-project img {
+ display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;
+}
+@media(max-width:900px) {
+ .hero-premium.hero-editorial.hero-centered-cream.hero-modern.hero-split {padding:32px 20px 28px !important;}
+ .hero-split .hero-split-layout {grid-template-columns:minmax(0,1fr);gap:28px}
+ .hero-modern.hero-centered-cream.hero-split .hero-editorial-content {gap:18px !important}
+ .hero-premium.hero-modern.hero-centered-cream.hero-split h1 {font-size:clamp(42px,8vw,64px) !important}
+ .hero-modern.hero-centered-cream.hero-split .hero-editorial-eyebrow {margin-bottom:14px !important}
+ .hero-modern.hero-centered-cream.hero-split .hero-editorial-description {font-size:16px !important;margin-bottom:20px !important;max-width:580px !important}
+ .hero-split .hero-featured-project {height:clamp(270px,70vw,480px);border-radius:9px}
+}
+@media(max-width:390px){
+ .hero-premium.hero-modern.hero-centered-cream.hero-split h1 {font-size:39px !important}
+ .hero-split .hero-refresh-actions {gap:10px 14px}
+}
+</style>
 </head>
 <body>
 <header class="site-header" id="top">
@@ -202,21 +253,21 @@ body:has(.hero-modern) > header.site-header .hero-header-actions{display:none}
   
 
 <main>
-<section class="hero hero-premium hero-editorial hero-centered-cream hero-modern">
-  <div class="hero-editorial-content">
-    <div class="hero-heading-block">
-      <p class="hero-editorial-eyebrow">REMODELING &amp; HOME IMPROVEMENTS · RALEIGH, NC</p>
-      <h1>Built for a<br><em>better tomorrow.</em></h1>
+<section class="hero hero-premium hero-editorial hero-centered-cream hero-modern hero-split" id="services" style="scroll-margin-top:128px">
+  <div class="hero-split-layout">
+    <div class="hero-editorial-content">
+      <div class="hero-heading-block">
+        <p class="hero-editorial-eyebrow">REMODELING &amp; HOME IMPROVEMENTS · RALEIGH, NC</p>
+        <h1>Built for a<br><em>better tomorrow.</em></h1>
+      </div>
+      <div class="hero-intro-block">
+        <p class="hero-editorial-description">From small upgrades to complete renovations, we bring your vision to life with quality craftsmanship and a personal touch.</p>
+        <div class="hero-refresh-actions"><a class="hero-editorial-cta" href="#contact">GET A FREE ESTIMATE <span aria-hidden="true">↗</span></a><a class="hero-refresh-secondary" href="gallery.html">Explore our work <span aria-hidden="true">→</span></a></div>
+      </div>
     </div>
-    <div class="hero-intro-block">
-      <p class="hero-editorial-description">From small upgrades to complete renovations, we bring your vision to life with quality craftsmanship and a personal touch.</p>
-      <div class="hero-refresh-actions"><a class="hero-editorial-cta" href="#contact">GET A FREE ESTIMATE <span aria-hidden="true">↗</span></a><a class="hero-refresh-secondary" href="gallery.html">Explore our work <span aria-hidden="true">→</span></a></div>
-    </div>
-  </div>
-  <div class="hero-gallery-preview" id="services" aria-label="Home improvement projects" style="scroll-margin-top:128px">
-    <figure><img src="assets/work-kitchen-remodel.jpg" alt="Remodeled kitchen" fetchpriority="high"><figcaption>Kitchen remodeling</figcaption></figure>
-    <figure><img src="assets/work-built-in-cabinet.png" alt="Custom built-in cabinetry"><figcaption>Custom carpentry</figcaption></figure>
-    <figure><img src="assets/work-deck-finished.jpg" alt="Finished outdoor deck"><figcaption>Outdoor living</figcaption></figure>
+    <figure class="hero-featured-project">
+      <img src="assets/work-kitchen-remodel.jpg" alt="Custom kitchen remodeling with cream cabinets and stainless steel appliances" fetchpriority="high" decoding="async">
+    </figure>
   </div>
 </section>
 
